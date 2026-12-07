@@ -1,0 +1,498 @@
+:root {
+      --navy-deep: #0B192C;
+      --navy-mid: #1E3A8A;
+      --saffron: #F97316;
+      --emerald: #059669;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+      background-color: #F4F7FB;
+      color: #0F172A;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* High Contrast Accessibility Mode */
+    body.high-contrast {
+      background-color: #000000 !important;
+      color: #FFFFFF !important;
+    }
+    body.high-contrast .hc-card {
+      background-color: #121212 !important;
+      color: #FFFFFF !important;
+      border-color: #FACC15 !important;
+    }
+    body.high-contrast .hc-muted {
+      color: #E2E8F0 !important;
+    }
+
+    /* Custom Animations & Glassmorphism */
+    .hero-mesh {
+      background-color: #0B192C;
+      background-image: 
+        radial-gradient(at 15% 20%, rgba(249, 115, 22, 0.22) 0px, transparent 50%),
+        radial-gradient(at 85% 15%, rgba(5, 150, 105, 0.22) 0px, transparent 50%),
+        radial-gradient(at 50% 85%, rgba(30, 58, 138, 0.45) 0px, transparent 60%);
+    }
+
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .tricolor-bar {
+      height: 4px;
+      background: linear-gradient(90deg, #FF9933 0%, #FF9933 33.3%, #FFFFFF 33.3%, #FFFFFF 66.6%, #138808 66.6%, #138808 100%);
+    }
+
+    .authority-card {
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .authority-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 25px -5px rgba(11, 25, 44, 0.12), 0 8px 10px -6px rgba(11, 25, 44, 0.08);
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      70% { transform: scale(1.15); opacity: 0; }
+      100% { transform: scale(0.95); opacity: 0; }
+    }
+    .pulse-dot::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      border: 2px solid #10B981;
+      animation: pulseRing 1.8s infinite;
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #printableReceipt, #printableReceipt * { visibility: visible; }
+      #printableReceipt {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none !important;
+        border: 2px solid #0B192C !important;
+      }
+      .no-print { display: none !important; }
+    }
+
+
+/* =========================================================
+   JAN NIVARAN — DASHBOARD UI REFRESH
+   Scoped styles: existing IDs and JavaScript behaviour stay intact.
+   ========================================================= */
+
+#view-admin,
+#view-officer {
+  width: min(100% - 2rem, 1440px);
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-block: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+#view-admin > div:first-child {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.35rem, 3vw, 2rem);
+  margin-bottom: 1.5rem;
+  border-radius: 1.5rem;
+  color: #fff;
+  background:
+    radial-gradient(circle at 90% 15%, rgba(249,115,22,.28), transparent 28%),
+    linear-gradient(115deg, #0b192c 0%, #17366f 58%, #1e40af 100%);
+  box-shadow: 0 18px 45px rgba(15, 35, 75, .16);
+}
+#view-admin > div:first-child h2 {
+  color: #fff;
+  letter-spacing: -.035em;
+  font-size: clamp(1.55rem, 3vw, 2.2rem);
+}
+#view-admin > div:first-child p { color: #dbeafe; margin-top: .45rem; }
+
+#adminLoginPanel,
+#officerLoginPanel {
+  max-width: 520px;
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+  border: 1px solid #dbe5f1;
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(219,234,254,.72), transparent 34%),
+    #fff;
+  box-shadow: 0 22px 55px rgba(15, 35, 75, .12);
+}
+#adminLoginPanel h3,
+#officerLoginPanel h4 {
+  color: #10264a;
+  letter-spacing: -.025em;
+  font-size: 1.45rem;
+}
+#adminLoginPanel form,
+#officerLoginPanel form { margin-top: 1.25rem; }
+#adminLoginPanel input,
+#officerLoginPanel input {
+  min-height: 48px;
+  border: 1px solid #cbd5e1;
+  border-radius: .85rem;
+  background: #fff;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+#adminLoginPanel input:focus,
+#officerLoginPanel input:focus,
+#view-admin input:focus,
+#view-admin select:focus,
+#view-officer select:focus,
+#view-officer textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px rgba(37,99,235,.12);
+}
+#adminLoginButton,
+#officerLoginButton {
+  min-height: 49px;
+  border-radius: .9rem;
+  background: linear-gradient(100deg, #12336d, #1d4ed8);
+  box-shadow: 0 8px 18px rgba(30,64,175,.2);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+#adminLoginButton:hover,
+#officerLoginButton:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 22px rgba(30,64,175,.25);
+}
+
+#adminDashboardPanel { gap: 1.25rem; }
+#adminDashboardPanel > div:first-child,
+#officerDashboard > div:first-child {
+  padding: 1.25rem 1.4rem;
+  border: 1px solid #dbe5f1;
+  border-radius: 1.25rem;
+  background: linear-gradient(120deg, #fff, #f5f8ff);
+  box-shadow: 0 8px 25px rgba(15,35,75,.055);
+}
+#adminDashboardPanel > div:first-child h3 {
+  color: #10264a;
+  font-size: 1.35rem;
+  letter-spacing: -.025em;
+}
+#adminDashboardPanel > div:first-child button,
+#adminDashboardPanel button,
+#officerDashboard button {
+  border-radius: .8rem;
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+#adminDashboardPanel button:hover,
+#officerDashboard button:hover { transform: translateY(-1px); filter: brightness(1.04); }
+
+#adminDashboardPanel > .grid > div {
+  position: relative;
+  overflow: hidden;
+  min-height: 112px;
+  padding: 1.35rem;
+  border: 1px solid #e1e8f2;
+  border-radius: 1.25rem;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(15,35,75,.055);
+}
+#adminDashboardPanel > .grid > div::after {
+  content: "";
+  position: absolute;
+  right: -22px;
+  top: -30px;
+  width: 95px;
+  height: 95px;
+  border-radius: 50%;
+  background: rgba(37,99,235,.055);
+}
+#adminDashboardPanel > .grid > div:nth-child(2)::after { background: rgba(249,115,22,.08); }
+#adminDashboardPanel > .grid > div:nth-child(3)::after { background: rgba(5,150,105,.08); }
+#adminDashboardPanel > .grid > div p:first-child {
+  color: #64748b;
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .035em;
+  text-transform: uppercase;
+}
+#adminDashboardPanel > .grid > div p:last-child {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(1.8rem, 3vw, 2.25rem);
+}
+
+#adminDashboardPanel > div.bg-white,
+#adminDashboardPanel > div:has(#adminOfficersList),
+#adminDashboardPanel > div:has(#adminComplaintsBody) {
+  padding: clamp(1rem, 2.2vw, 1.5rem);
+  border: 1px solid #e1e8f2;
+  border-radius: 1.35rem;
+  background: #fff;
+  box-shadow: 0 8px 28px rgba(15,35,75,.055);
+}
+#adminDashboardPanel h3 {
+  color: #10264a;
+  letter-spacing: -.02em;
+}
+#adminDashboardPanel input,
+#adminDashboardPanel select {
+  min-height: 46px;
+  border-color: #d5dfeb;
+  border-radius: .8rem;
+  background: #fbfdff;
+  padding-inline: .9rem;
+}
+#adminDashboardPanel input::placeholder { color: #94a3b8; }
+#adminDashboardPanel form button {
+  min-height: 47px;
+  border-radius: .85rem;
+  box-shadow: 0 6px 14px rgba(5,150,105,.12);
+}
+#adminOfficersList > div,
+#adminOfficersList > article {
+  border: 1px solid #e5ebf3;
+  border-radius: .95rem;
+  padding: .9rem 1rem;
+  background: #fbfdff;
+}
+#adminDashboardPanel table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+#adminDashboardPanel thead th {
+  padding: .95rem .85rem;
+  background: #10264a;
+  color: #fff;
+  font-size: .72rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+#adminDashboardPanel thead th:first-child { border-radius: .75rem 0 0 0; }
+#adminDashboardPanel thead th:last-child { border-radius: 0 .75rem 0 0; }
+#adminDashboardPanel tbody td {
+  padding: .9rem .85rem;
+  vertical-align: middle;
+  color: #334155;
+}
+#adminDashboardPanel tbody tr:hover { background: #f5f8ff; }
+#adminDashboardPanel tbody select { min-width: 180px; }
+
+#view-officer > div:first-child {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.3rem, 3vw, 1.8rem);
+  border-radius: 1.4rem;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(249,115,22,.25), transparent 26%),
+    linear-gradient(115deg, #0b192c, #17366f 62%, #1e40af);
+  box-shadow: 0 16px 38px rgba(15,35,75,.16);
+}
+#view-officer > div:first-child h3 { font-size: clamp(1.2rem, 2.5vw, 1.65rem); }
+#officerDashboard { gap: 1.25rem; }
+#officerDashboard > div:first-child {
+  display: flex;
+  align-items: center;
+}
+#officerWelcome { color: #10264a; font-size: 1.25rem; }
+#officerDepartment { color: #64748b; margin-top: .25rem; }
+#officerDashboard > div:nth-child(2) h4 {
+  color: #10264a;
+  font-size: 1.2rem;
+}
+#officerComplaintCount {
+  border: 1px solid #bfdbfe;
+  background: #eff6ff;
+  color: #1e40af;
+  border-radius: 999px;
+  padding: .55rem .9rem;
+}
+#officerListContainer article {
+  border: 1px solid #dfe7f1;
+  border-radius: 1.25rem;
+  padding: clamp(1rem, 2.4vw, 1.5rem);
+  box-shadow: 0 9px 28px rgba(15,35,75,.06);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+#officerListContainer article:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 34px rgba(15,35,75,.09);
+}
+#officerListContainer article h5 {
+  color: #10264a;
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+#officerListContainer details {
+  border-color: #e1e8f2;
+  background: #f8faff;
+}
+#officerListContainer details summary {
+  list-style: none;
+}
+#officerListContainer details summary::-webkit-details-marker { display: none; }
+#officerListContainer form {
+  padding-top: 1.2rem;
+  border-color: #e5ebf3;
+}
+#officerListContainer form h6 {
+  color: #10264a;
+  font-size: 1rem;
+}
+#officerListContainer select,
+#officerListContainer textarea {
+  border-color: #d5dfeb;
+  border-radius: .8rem;
+  background: #fbfdff;
+}
+#officerListContainer form button {
+  min-height: 44px;
+  border-radius: .8rem;
+  box-shadow: 0 6px 14px rgba(5,150,105,.14);
+}
+
+#authModal > div {
+  border: 1px solid rgba(219,234,254,.9);
+  border-radius: 1.5rem;
+  box-shadow: 0 28px 90px rgba(2,12,32,.35);
+}
+#authModal h2 { letter-spacing: .08em; }
+#authModal input {
+  min-height: 46px;
+  border-color: #d5dfeb;
+  border-radius: .8rem;
+}
+#authModal input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px rgba(37,99,235,.12);
+}
+#authModal button { transition: filter .18s ease, transform .18s ease; }
+#authModal button:hover { filter: brightness(1.04); }
+#authModal button:active { transform: scale(.99); }
+
+@media (max-width: 640px) {
+  #view-admin,
+  #view-officer { width: min(100% - 1rem, 1440px); }
+  #adminDashboardPanel > div:first-child,
+  #officerDashboard > div:first-child { align-items: stretch; }
+  #adminDashboardPanel > div:first-child button,
+  #officerDashboard > div:first-child button { flex: 1 1 auto; }
+  #adminDashboardPanel > div.bg-white,
+  #adminDashboardPanel > div:has(#adminOfficersList),
+  #adminDashboardPanel > div:has(#adminComplaintsBody) { overflow: hidden; }
+}
+
+
+/* Citizen Dashboard */
+.citizen-dashboard-hero { background: radial-gradient(circle at 85% 15%, rgba(16,185,129,.25), transparent 32%), linear-gradient(125deg, #0B192C 0%, #1E3A8A 68%, #1d4ed8 100%); box-shadow: 0 18px 40px rgba(11,25,44,.16); }
+.citizen-stat-card { background:#fff; border:1px solid #e2e8f0; border-radius:1.25rem; padding:1.25rem; box-shadow:0 4px 14px rgba(15,23,42,.04); }
+.citizen-stat-card span { color:#64748b; font-size:.78rem; font-weight:800; text-transform:uppercase; letter-spacing:.04em; }
+.citizen-stat-card strong { display:block; color:#0f172a; font-size:2rem; line-height:1.2; font-weight:900; margin-top:.8rem; }
+.citizen-stat-card small { display:block; color:#64748b; font-size:.75rem; margin-top:.35rem; }
+.citizen-complaint-row { border:1px solid #e2e8f0; border-radius:1rem; padding:1rem; transition:box-shadow .2s,border-color .2s; }
+.citizen-complaint-row:hover { border-color:#93c5fd; box-shadow:0 8px 22px rgba(30,58,138,.07); }
+/* =========================================================
+   ADMIN PANEL ICON — COLOR NORMALIZATION
+   Keeps the icon blue/white instead of mixed blue and black.
+   Applies only to elements explicitly marked as admin icons.
+   ========================================================= */
+.admin-icon,
+.admin-panel-icon,
+#adminPanelIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff !important;
+  background: #12336d !important;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  line-height: 1;
+}
+
+.admin-icon i,
+.admin-icon svg,
+.admin-panel-icon i,
+.admin-panel-icon svg,
+#adminPanelIcon i,
+#adminPanelIcon svg {
+  color: #ffffff !important;
+  fill: currentColor;
+  stroke: currentColor;
+  vertical-align: middle;
+}
+
+.admin-icon svg *,
+.admin-panel-icon svg *,
+#adminPanelIcon svg * {
+  stroke: currentColor;
+}
+
+/* =========================================================
+   JAN NIVARAN — FOUNDER / DEVELOPER CREDIT
+   ========================================================= */
+.jn-founder-credit {
+  position: relative; isolation: isolate; width: min(100%, 520px); margin-inline: auto;
+  padding: 1.15rem 1.35rem; overflow: hidden; border: 1px solid rgba(148,163,184,.22);
+  border-radius: 1.25rem;
+  background: linear-gradient(115deg, rgba(30,58,138,.24), rgba(15,23,42,.92) 58%, rgba(249,115,22,.13));
+  box-shadow: 0 14px 38px rgba(2,8,23,.22); text-align: center; opacity: 0; transform: translateY(18px);
+  transition: opacity .75s ease, transform .75s cubic-bezier(.2,.8,.2,1);
+}
+.jn-founder-credit.is-visible { opacity: 1; transform: translateY(0); }
+.jn-founder-credit::before { content: ""; position: absolute; z-index: -1; width: 180px; height: 180px; top: -125px; left: calc(50% - 90px); border-radius: 50%; background: rgba(249,115,22,.18); filter: blur(18px); }
+.jn-founder-kicker { display: inline-flex; align-items: center; gap: .45rem; color: #cbd5e1; font-size: .68rem; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }
+.jn-founder-name { display: block; margin-top: .2rem; color: #fff; font-size: clamp(1.65rem,4vw,2.15rem); line-height: 1.2; font-weight: 900; letter-spacing: .025em; background: linear-gradient(90deg,#fff 5%,#fed7aa 48%,#fb923c 95%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.jn-founder-role { margin-top: .4rem; color: #cbd5e1; font-size: .76rem; font-weight: 600; }
+.jn-founder-tagline { margin-top: .8rem; color: #94a3b8; font-size: .68rem; letter-spacing: .025em; }
+.jn-founder-divider { width: 52px; height: 2px; margin: .8rem auto 0; border-radius: 999px; background: linear-gradient(90deg,#1e40af,#f97316); }
+@media (prefers-reduced-motion: reduce) { .jn-founder-credit, .jn-founder-credit.is-visible { opacity: 1; transform: none; transition: none; } }
+
+/* Complaint department catalogue and evidence upload */
+#departmentSearchInput { min-height: 44px; }
+#departmentSelect { min-height: 48px; }
+#complaintFilesInput:focus-visible + span { outline: 2px solid #2563eb; }
+/* Developer Credit - JAN NIVARAN */
+.developer-credit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    margin: 25px auto 12px;
+    padding: 15px 25px;
+    width: fit-content;
+    text-align: center;
+    background: linear-gradient(135deg, #0b2f59, #1266a8);
+    border: 2px solid #f2c14e;
+    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.25);
+}
+
+.developer-label {
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.developer-name {
+    color: #ffd45c;
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+}
+
+@media (max-width: 600px) {
+    .developer-label {
+        font-size: 12px;
+    }
+
+    .developer-name {
+        font-size: 23px;
+    }
+}

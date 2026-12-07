@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jan Nivaran (जन निवारण) | National Citizen Grievance & Redressal Portal</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Inter & Noto Sans Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- Tricolor Top Accent -->
+  <div class="tricolor-bar w-full"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-md pointer-events-none"></div>
+
+  <!-- Top Utility & Accessibility Header -->
+  <div class="bg-[#0B192C] text-slate-200 text-xs py-2 px-4 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 font-semibold text-amber-400">
+          <i data-lucide="landmark" class="w-3.5 h-3.5"></i>
+          <span data-i18n="govBanner">भारत सरकार एवं राज्य सरकारें • एकीकृत नागरिक निवारण पोर्टल</span>
+        </span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <span class="hidden lg:inline-flex items-center gap-1.5 text-emerald-300 font-medium">
+          <i data-lucide="phone-call" class="w-3.5 h-3.5"></i>
+          <span>1800-11-6482 (24x7 National Toll-Free)</span>
+        </span>
+
+        <!-- Font Size Adjuster -->
+        <div class="flex items-center bg-slate-800/90 rounded-lg p-0.5 border border-slate-700">
+          <button onclick="setFontScale(0.9)" class="px-2 py-0.5 rounded hover:bg-slate-700 font-bold" title="Decrease Font">A-</button>
+          <button onclick="setFontScale(1)" class="px-2 py-0.5 rounded bg-slate-700 text-amber-400 font-bold" title="Reset Font">A</button>
+          <button onclick="setFontScale(1.1)" class="px-2 py-0.5 rounded hover:bg-slate-700 font-bold" title="Increase Font">A+</button>
+        </div>
+
+        <!-- High Contrast Toggle -->
+        <button onclick="toggleHighContrast()" id="contrastBtn" class="px-2.5 py-1 rounded-lg border border-slate-700 hover:bg-slate-800 flex items-center gap-1 font-medium transition">
+          <i data-lucide="eye" class="w-3.5 h-3.5 text-amber-400"></i>
+          <span>High Contrast</span>
+        </button>
+
+        <!-- Language Switcher (Hindi / English) -->
+        <button onclick="toggleLanguage()" id="langToggleBtn" class="bg-[#F97316] hover:bg-orange-600 text-white px-3 py-1 rounded-lg font-bold flex items-center gap-1.5 shadow-sm transition cursor-pointer">
+          <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+          <span id="langLabel">English</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm hc-card">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+      <!-- Brand Identity -->
+      <div onclick="switchTab('home')" class="flex items-center gap-3 cursor-pointer group">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#0B192C] via-[#1E3A8A] to-[#F97316] flex items-center justify-center text-white shadow-lg group-hover:scale-105 transition">
+          <i data-lucide="shield-check" class="w-7 h-7 text-white"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0B192C] hc-muted" data-i18n="brandName">जन निवारण</span>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-orange-100 text-[#F97316] border border-orange-200">
+              ALL-INDIA 3.0
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 font-medium hc-muted" data-i18n="brandTagline">PMO, CMO, DM एवं केंद्रीय मंत्रालयों से सीधा संवाद</p>
+        </div>
+      </div>
+
+      <!-- Primary Navigation Tabs -->
+      <nav class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <button onclick="switchTab('home')" data-tab="home" class="nav-btn active px-3.5 py-2 rounded-xl text-sm font-bold flex items-center gap-1.5 transition bg-[#0B192C] text-white">
+          <i data-lucide="home" class="w-4 h-4"></i>
+          <span data-i18n="navHome">होम</span>
+        </button>
+        <button onclick="switchTab('lodge')" data-tab="lodge" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-bold flex items-center gap-1.5 transition text-slate-700 hover:bg-slate-100">
+          <i data-lucide="file-plus-2" class="w-4 h-4 text-[#F97316]"></i>
+          <span data-i18n="navLodge">सीधी शिकायत दर्ज करें</span>
+        </button>
+        <button onclick="switchTab('track')" data-tab="track" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-bold flex items-center gap-1.5 transition text-slate-700 hover:bg-slate-100">
+          <i data-lucide="map-pin" class="w-4 h-4 text-[#1E3A8A]"></i>
+          <span data-i18n="navTrack">लाइव ट्रैकिंग</span>
+        </button>
+        <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-bold flex items-center gap-1.5 transition text-slate-700 hover:bg-slate-100">
+          <i data-lucide="bar-chart-3" class="w-4 h-4 text-[#059669]"></i>
+          <span data-i18n="navDashboard">नेशनल डैशबोर्ड</span>
+        </button>
+        <button onclick="switchTab('officer')" data-tab="officer" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-bold flex items-center gap-1.5 transition text-slate-700 hover:bg-slate-100 border border-slate-200">
+          <i data-lucide="user-check" class="w-4 h-4 text-purple-600"></i>
+          <span data-i18n="navOfficer">अधिकारी डेस्क (Officer Desk)</span>
+        </button>
+        <button type="button" onclick="switchTab('admin')" data-tab="admin"
+          class="nav-btn px-4 py-2 rounded-xl text-sm font-bold bg-blue-900 text-white hover:bg-blue-800">
+          Admin Panel
+        </button>
+        <button type="button" onclick="openAuthModal('login')" class="px-4 py-2 rounded-xl text-sm font-bold border border-blue-800 text-blue-900 hover:bg-blue-50">Citizen Login</button>
+        <button type="button" id="citizenDashboardNavBtn" data-tab="citizen" onclick="switchTab('citizen')" class="nav-btn hidden px-4 py-2 rounded-xl text-sm font-bold border border-emerald-700 text-emerald-800 hover:bg-emerald-50">My Dashboard</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN APPLICATION VIEWS -->
+  <main class="flex-1">
+
+    <!-- ==================== VIEW 1: HOME & DIRECT AUTHORITY CHANNELS ==================== -->
+    <section id="view-home" class="tab-view">
+      <!-- Hero Banner -->
+      <div class="hero-mesh text-white py-12 sm:py-16 px-4 relative overflow-hidden">
+        <div class="max-w-6xl mx-auto text-center relative z-10">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-panel text-xs sm:text-sm font-semibold text-amber-300 mb-5">
+            <span class="relative w-2.5 h-2.5 rounded-full bg-emerald-400 pulse-dot"></span>
+            <span data-i18n="heroBadge">CPGRAMS, DigiLocker, Bhashini AI &amp; Mappls Geo-Tagging से सुसज्जित</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-4" data-i18n="heroTitle">
+            सीधे प्रधानमंत्री, मुख्यमंत्री और जिलाधिकारी तक पहुँचाएं अपनी बात
+          </h1>
+
+          <p class="max-w-3xl mx-auto text-slate-300 text-sm sm:text-lg mb-8 leading-relaxed" data-i18n="heroSubtitle">
+            बिना किसी दफ्तर के चक्कर लगाए अपनी शिकायत सीधे सर्वोच्च अधिकारी को भेजें। AI स्मार्ट रूटिंग, 72-घंटे SLA काउंटडाउन और लाइव ट्रैकिंग के साथ।
+          </p>
+
+          <!-- AI Smart Grievance Router Search Bar -->
+          <form onsubmit="handleSmartSearch(event)" class="max-w-3xl mx-auto bg-white rounded-2xl p-2 shadow-2xl flex flex-col sm:flex-row items-stretch sm:items-center gap-2 border-2 border-orange-400/60">
+            <div class="flex items-center gap-3 px-3.5 py-2.5 flex-1">
+              <i data-lucide="sparkles" class="w-5 h-5 text-[#F97316] shrink-0"></i>
+              <input 
+                type="text" 
+                id="smartSearchInput"
+                placeholder="अपनी समस्या लिखें... (जैसे: PMO को भ्रष्टाचार की शिकायत, सड़क के गड्ढे, बिजली बिल, रेलवे रिफंड)"
+                class="w-full text-slate-900 placeholder-slate-400 text-sm sm:text-base focus:outline-none bg-transparent font-medium"
+              />
+            </div>
+            <button type="submit" class="bg-gradient-to-r from-[#F97316] to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white font-extrabold px-6 py-3.5 rounded-xl flex items-center justify-center gap-2 shadow-lg transition cursor-pointer">
+              <span data-i18n="smartRouteBtn">AI से शिकायत भेजें</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </form>
+
+          <!-- Quick AI Prompt Chips -->
+          <div class="max-w-4xl mx-auto mt-5 flex flex-wrap items-center justify-center gap-2">
+            <span class="text-xs text-slate-300 font-semibold">त्वरित चयन:</span>
+            <button onclick="quickSelectAuthority('PMO', 'भ्रष्टाचार / सरकारी योजना में धांधली की सीधी शिकायत (PMO India)', 'Anti-Corruption / Vigilance & PMO Cell')" class="text-xs bg-white/10 hover:bg-white/20 text-white border border-white/20 px-3 py-1.5 rounded-full transition flex items-center gap-1.5 cursor-pointer">
+              <span>🏛️ PMO को सीधी शिकायत</span>
+            </button>
+            <button onclick="quickSelectAuthority('CMO', 'राज्य में कानून व्यवस्था / प्रशासनिक लापरवाही की शिकायत (CMO)', 'Chief Minister Office (CMO) Grievance Cell')" class="text-xs bg-white/10 hover:bg-white/20 text-white border border-white/20 px-3 py-1.5 rounded-full transition flex items-center gap-1.5 cursor-pointer">
+              <span>🏢 मुख्यमंत्री कार्यालय (CMO)</span>
+            </button>
+            <button onclick="quickSelectAuthority('DM', 'नगर निगम / सड़क, स्ट्रीट लाइट एवं जल भराव की समस्या', 'Municipal Corporation & District Administration')" class="text-xs bg-white/10 hover:bg-white/20 text-white border border-white/20 px-3 py-1.5 rounded-full transition flex items-center gap-1.5 cursor-pointer">
+              <span>📍 जिलाधिकारी (DM) को शिकायत</span>
+            </button>
+            <button onclick="quickSelectAuthority('MINISTRY', 'रेलवे / EPFO / बैंकिंग या हाईवे से जुड़ी केंद्रीय शिकायत', 'Central Ministries (Railways / EPFO / NHAI / Banking)')" class="text-xs bg-white/10 hover:bg-white/20 text-white border border-white/20 px-3 py-1.5 rounded-full transition flex items-center gap-1.5 cursor-pointer">
+              <span>🚆 केंद्रीय मंत्रालय (CPGRAMS)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- DIRECT ESCALATION CHANNELS SECTION ("सीधे किसे शिकायत भेजना चाहते हैं?") -->
+      <div class="max-w-7xl mx-auto px-4 -mt-8 relative z-20">
+        <div class="bg-white rounded-3xl shadow-xl border border-slate-200/80 p-6 sm:p-8 hc-card">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-[#F97316]">DIRECT ESCALATION CHANNELS</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-[#0B192C] hc-muted" data-i18n="directChannelTitle">
+                सीधे सर्वोच्च अधिकारी को शिकायत भेजें (Direct Authority Portal)
+              </h2>
+            </div>
+            <span class="text-xs bg-emerald-50 text-[#059669] border border-emerald-200 px-3 py-1.5 rounded-full font-bold">
+              ✓ 100% Official Acknowledgement &amp; SLA Tracking
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- 1. PMO India -->
+            <div onclick="openWizardWithAuthority('PMO')" class="authority-card rounded-2xl p-5 border-2 border-orange-200 bg-gradient-to-br from-orange-50/80 to-white cursor-pointer relative overflow-hidden hc-card">
+              <div class="flex items-start justify-between mb-3">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#F97316] to-amber-600 text-white flex items-center justify-center shadow-md">
+                  <i data-lucide="landmark" class="w-6 h-6"></i>
+                </div>
+                <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-orange-100 text-[#F97316]">
+                  PMOPG DIRECT
+                </span>
+              </div>
+              <h3 class="text-lg font-extrabold text-[#0B192C] hc-muted">प्रधानमंत्री कार्यालय (PMO India)</h3>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed hc-muted">
+                राष्ट्रीय नीति, केंद्रीय योजनाओं में अनियमितता, या गंभीर जनहित के मुद्दों पर सीधे PMO को शिकायत भेजें।
+              </p>
+              <div class="mt-4 pt-3 border-t border-orange-100 flex items-center justify-between text-xs font-bold text-[#F97316]">
+                <span>SLA: 72 घंटे में प्राथमिक जांच</span>
+                <span class="flex items-center gap-1">शिकायत दर्ज करें <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+              </div>
+            </div>
+
+            <!-- 2. President's Secretariat -->
+            <div onclick="openWizardWithAuthority('PRESIDENT')" class="authority-card rounded-2xl p-5 border border-slate-200 bg-gradient-to-br from-amber-50/60 to-white cursor-pointer hc-card">
+              <div class="flex items-start justify-between mb-3">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-600 to-yellow-600 text-white flex items-center justify-center shadow-md">
+                  <i data-lucide="award" class="w-6 h-6"></i>
+                </div>
+                <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">
+                  RASHTRAPATI BHAVAN
+                </span>
+              </div>
+              <h3 class="text-lg font-extrabold text-[#0B192C] hc-muted">राष्ट्रपति सचिवालय (President's Secretariat)</h3>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed hc-muted">
+                संवैधानिक अधिकारों, मानवाधिकार एवं विशेष याचिकाओं (Petitions) को सीधे राष्ट्रपति भवन पोर्टल पर भेजें।
+              </p>
+              <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-amber-700">
+                <span>Helpline Portal Sync</span>
+                <span class="flex items-center gap-1">याचिका भेजें <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+              </div>
+            </div>
+
+            <!-- 3. Chief Minister's Office (CMO) -->
+            <div onclick="openWizardWithAuthority('CMO')" class="authority-card rounded-2xl p-5 border-2 border-blue-200 bg-gradient-to-br from-blue-50/70 to-white cursor-pointer hc-card">
+              <div class="flex items-start justify-between mb-3">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#1E3A8A] to-blue-600 text-white flex items-center justify-center shadow-md">
+                  <i data-lucide="building-2" class="w-6 h-6"></i>
+                </div>
+                <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-blue-100 text-[#1E3A8A]">
+                  ALL 28 STATES &amp; UTs
+                </span>
+              </div>
+              <h3 class="text-lg font-extrabold text-[#0B192C] hc-muted">मुख्यमंत्री कार्यालय (CMO / Jansunwai)</h3>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed hc-muted">
+                उत्तर प्रदेश, महाराष्ट्र, बिहार, राजस्थान समेत सभी राज्यों के मुख्यमंत्री हेल्पलाइन पर सीधी शिकायत।
+              </p>
+              <div class="mt-4 pt-3 border-t border-blue-100 flex items-center justify-between text-xs font-bold text-[#1E3A8A]">
+                <span>CM Helpline 1076 / IGRS Sync</span>
+                <span class="flex items-center gap-1">शिकायत दर्ज करें <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+              </div>
+            </div>
+
+            <!-- 4. District Magistrate / Collector (DM) -->
+            <div onclick="openWizardWithAuthority('DM')" class="authority-card rounded-2xl p-5 border border-slate-200 bg-gradient-to-br from-emerald-50/60 to-white cursor-pointer hc-card">
+              <div class="flex items-start justify-between mb-3">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#059669] to-teal-600 text-white flex items-center justify-center shadow-md">
+                  <i data-lucide="map-pinned" class="w-6 h-6"></i>
+                </div>
+                <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-emerald-100 text-[#059669]">
+                  DISTRICT LEVEL
+                </span>
+              </div>
+              <h3 class="text-lg font-extrabold text-[#0B192C] hc-muted">जिलाधिकारी / कलेक्टर (DM / Collector)</h3>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed hc-muted">
+                तहसील, लेखपाल, पुलिस थाना, नगर निगम, बिजली, पानी और राशन कार्ड से जुड़ी स्थानीय समस्याओं के त्वरित समाधान हेतु।
+              </p>
+              <div class="mt-4 pt-3 border-t border-emerald-100 flex items-center justify-between text-xs font-bold text-[#059669]">
+                <span>SLA: 48 घंटे में फील्ड निरीक्षण</span>
+                <span class="flex items-center gap-1">DM को भेजें <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+              </div>
+            </div>
+
+            <!-- 5. Central Ministries (CPGRAMS) -->
+            <div onclick="openWizardWithAuthority('MINISTRY')" class="authority-card rounded-2xl p-5 border border-slate-200 bg-gradient-to-br from-indigo-50/60 to-white cursor-pointer hc-card">
+              <div class="flex items-start justify-between mb-3">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-700 to-purple-700 text-white flex items-center justify-center shadow-md">
+                  <i data-lucide="train" class="w-6 h-6"></i>
+                </div>
+                <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800">
+                  CENTRAL MINISTRIES
+                </span>
+              </div>
+              <h3 class="text-lg font-extrabold text-[#0B192C] hc-muted">केंद्रीय मंत्रालय (Railways, EPFO, RBI, NHAI)</h3>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed hc-muted">
+                भारतीय रेल, पीएफ (EPFO), बैंक फ्रॉड, टेलीकॉम (TRAI), पासपोर्ट और नेशनल हाईवे से जुड़ी शिकायतें।
+              </p>
+              <div class="mt-4 pt-3 border-t border-indigo-100 flex items-center justify-between text-xs font-bold text-indigo-700">
+                <span>DARPG / CPGRAMS Gateway</span>
+                <span class="flex items-center gap-1">मंत्रालय चुनें <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+              </div>
+            </div>
+
+            <!-- 6. Anti-Corruption / Lokpal & Vigilance -->
+            <div onclick="openWizardWithAuthority('VIGILANCE')" class="authority-card rounded-2xl p-5 border border-red-200 bg-gradient-to-br from-red-50/60 to-white cursor-pointer hc-card">
+              <div class="flex items-start justify-between mb-3">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-red-600 to-rose-700 text-white flex items-center justify-center shadow-md">
+                  <i data-lucide="shield-alert" class="w-6 h-6"></i>
+                </div>
+                <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-red-100 text-red-700">
+                  CONFIDENTIAL / CVC
+                </span>
+              </div>
+              <h3 class="text-lg font-extrabold text-[#0B192C] hc-muted">भ्रष्टाचार निवारण / सतर्कता आयोग (CVC &amp; Lokpal)</h3>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed hc-muted">
+                रिश्वतखोरी, सरकारी धन के गबन या अधिकारी द्वारा पद के दुरुपयोग की गोपनीय (Whistleblower) शिकायत।
+              </p>
+              <div class="mt-4 pt-3 border-t border-red-100 flex items-center justify-between text-xs font-bold text-red-600">
+                <span>100% पहचान गोपनीय विकल्प</span>
+                <span class="flex items-center gap-1">गोपनीय रिपोर्ट <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Impact Counter & National API Ecosystem Strip -->
+      <div class="max-w-7xl mx-auto px-4 py-12">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hc-card">
+            <div class="flex items-center justify-between text-slate-500 text-xs font-bold uppercase">
+              <span>कुल दर्ज शिकायतें</span>
+              <i data-lucide="file-check-2" class="w-4 h-4 text-[#1E3A8A]"></i>
+            </div>
+            <p class="text-2xl sm:text-3xl font-extrabold text-[#0B192C] mt-2 hc-muted" id="kpiTotal">18,45,920</p>
+            <p class="text-xs text-emerald-600 font-semibold mt-1">▲ आज 2,140 नई शिकायतें जुड़ीं</p>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hc-card">
+            <div class="flex items-center justify-between text-slate-500 text-xs font-bold uppercase">
+              <span>सफल निस्तारण (94.6%)</span>
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-[#059669]"></i>
+            </div>
+            <p class="text-2xl sm:text-3xl font-extrabold text-[#059669] mt-2" id="kpiResolved">17,46,240</p>
+            <p class="text-xs text-slate-500 font-semibold mt-1">Geo-Tagged फोटो प्रमाण के साथ</p>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hc-card">
+            <div class="flex items-center justify-between text-slate-500 text-xs font-bold uppercase">
+              <span>PMO / CMO डायरेक्ट केस</span>
+              <i data-lucide="landmark" class="w-4 h-4 text-[#F97316]"></i>
+            </div>
+            <p class="text-2xl sm:text-3xl font-extrabold text-[#F97316] mt-2">3,12,480</p>
+            <p class="text-xs text-slate-500 font-semibold mt-1">औसत समाधान समय: 3.8 दिन</p>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hc-card">
+            <div class="flex items-center justify-between text-slate-500 text-xs font-bold uppercase">
+              <span>नागरिक संतुष्टि रेटिंग</span>
+              <i data-lucide="star" class="w-4 h-4 text-amber-500"></i>
+            </div>
+            <p class="text-2xl sm:text-3xl font-extrabold text-[#1E3A8A] mt-2">4.7 / 5.0</p>
+            <p class="text-xs text-emerald-600 font-semibold mt-1">8.4 लाख सत्यापित फीडबैक</p>
+          </div>
+        </div>
+
+        <!-- Connected National APIs Banner -->
+        <div class="bg-[#0B192C] text-white rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4 shadow-lg">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-orange-500/20 border border-orange-400/40 flex items-center justify-center text-[#F97316]">
+              <i data-lucide="cpu" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h4 class="text-sm font-extrabold text-amber-400">एकीकृत राष्ट्रीय API नेटवर्क (Connected India Stack)</h4>
+              <p class="text-xs text-slate-300">UP Jansunwai और CPGRAMS से भी तेज़ रीयल-टाइम डेटा सिंक</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs bg-slate-800/90 border border-slate-700 px-3 py-1.5 rounded-lg flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span> PMOPG / CPGRAMS API
+            </span>
+            <span class="text-xs bg-slate-800/90 border border-slate-700 px-3 py-1.5 rounded-lg flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span> DigiLocker / MeriPehchaan
+            </span>
+            <span class="text-xs bg-slate-800/90 border border-slate-700 px-3 py-1.5 rounded-lg flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Bhashini Voice AI (22 भाषाएं)
+            </span>
+            <span class="text-xs bg-slate-800/90 border border-slate-700 px-3 py-1.5 rounded-lg flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span> India Post Pincode &amp; Mappls GPS
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: 4-STEP GRIEVANCE FILING WIZARD ==================== -->
+    <section id="view-lodge" class="tab-view hidden max-w-4xl mx-auto px-4 py-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0B192C] hc-muted">सीधी शिकायत दर्ज करें (Grievance Wizard)</h2>
+          <p class="text-sm text-slate-500 hc-muted">4 आसान चरणों में अपनी शिकायत सीधे संबंधित सर्वोच्च अधिकारी तक भेजें</p>
+        </div>
+        <button onclick="switchTab('home')" class="text-sm font-bold text-slate-600 hover:text-[#0B192C] flex items-center gap-1 cursor-pointer">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i> वापस होम पर जाएं
+        </button>
+      </div>
+
+      <!-- Wizard Form Container -->
+      <div id="wizardContainer" class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden hc-card">
+        <!-- Progress Header -->
+        <div class="bg-[#0B192C] text-white px-6 py-4">
+          <div class="grid grid-cols-4 gap-2 text-xs sm:text-sm font-bold">
+            <div id="stepIndicator1" class="flex items-center gap-2 text-amber-400">
+              <span class="w-6 h-6 rounded-full bg-[#F97316] text-white flex items-center justify-center text-xs">1</span>
+              <span class="hidden sm:inline">अधिकारी चुनें</span>
+            </div>
+            <div id="stepIndicator2" class="flex items-center gap-2 text-slate-400">
+              <span class="w-6 h-6 rounded-full bg-slate-700 text-slate-300 flex items-center justify-center text-xs">2</span>
+              <span class="hidden sm:inline">KYC सत्यापन</span>
+            </div>
+            <div id="stepIndicator3" class="flex items-center gap-2 text-slate-400">
+              <span class="w-6 h-6 rounded-full bg-slate-700 text-slate-300 flex items-center justify-center text-xs">3</span>
+              <span class="hidden sm:inline">पता व पिनकोड</span>
+            </div>
+            <div id="stepIndicator4" class="flex items-center gap-2 text-slate-400">
+              <span class="w-6 h-6 rounded-full bg-slate-700 text-slate-300 flex items-center justify-center text-xs">4</span>
+              <span class="hidden sm:inline">विवरण व सबमिट</span>
+            </div>
+          </div>
+          <div class="w-full bg-slate-800 h-1.5 rounded-full mt-3 overflow-hidden">
+            <div id="wizardProgressBar" class="bg-gradient-to-r from-[#F97316] to-[#10B981] h-full transition-all duration-300" style="width: 25%"></div>
+          </div>
+        </div>
+
+        <!-- STEP 1: SELECT AUTHORITY & URGENCY -->
+        <div id="wizardStep1" class="p-6 sm:p-8 space-y-6">
+          <div>
+            <label class="block text-sm font-extrabold text-slate-800 mb-3 hc-muted">
+              1. आप किसे सीधी शिकायत भेजना चाहते हैं? (Select Target Authority) *
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="authorityRadioGrid">
+              <label class="cursor-pointer border-2 rounded-2xl p-4 flex items-start gap-3 transition border-[#F97316] bg-orange-50/50" data-auth="PMO">
+                <input type="radio" name="targetAuthority" value="PMO" checked onchange="selectAuthorityCard('PMO')" class="mt-1 accent-[#F97316]">
+                <div>
+                  <span class="font-extrabold text-sm text-[#0B192C] block">प्रधानमंत्री कार्यालय (PMO India)</span>
+                  <span class="text-xs text-slate-500">PMOPG Portal • केंद्रीय योजनाएं एवं राष्ट्रीय मामले</span>
+                </div>
+              </label>
+
+              <label class="cursor-pointer border-2 rounded-2xl p-4 flex items-start gap-3 transition border-slate-200 hover:border-slate-300" data-auth="PRESIDENT">
+                <input type="radio" name="targetAuthority" value="PRESIDENT" onchange="selectAuthorityCard('PRESIDENT')" class="mt-1 accent-[#F97316]">
+                <div>
+                  <span class="font-extrabold text-sm text-[#0B192C] block">राष्ट्रपति सचिवालय (President's Secretariat)</span>
+                  <span class="text-xs text-slate-500">संवैधानिक याचिका एवं विशेष मानवाधिकार मामले</span>
+                </div>
+              </label>
+
+              <label class="cursor-pointer border-2 rounded-2xl p-4 flex items-start gap-3 transition border-slate-200 hover:border-slate-300" data-auth="CMO">
+                <input type="radio" name="targetAuthority" value="CMO" onchange="selectAuthorityCard('CMO')" class="mt-1 accent-[#F97316]">
+                <div>
+                  <span class="font-extrabold text-sm text-[#0B192C] block">मुख्यमंत्री कार्यालय (CMO / Jansunwai)</span>
+                  <span class="text-xs text-slate-500">राज्य सरकार, पुलिस, राजस्व एवं राज्य विभाग</span>
+                </div>
+              </label>
+
+              <label class="cursor-pointer border-2 rounded-2xl p-4 flex items-start gap-3 transition border-slate-200 hover:border-slate-300" data-auth="DM">
+                <input type="radio" name="targetAuthority" value="DM" onchange="selectAuthorityCard('DM')" class="mt-1 accent-[#F97316]">
+                <div>
+                  <span class="font-extrabold text-sm text-[#0B192C] block">जिलाधिकारी / कलेक्टर (DM / Collector)</span>
+                  <span class="text-xs text-slate-500">जिला प्रशासन, नगर निगम, बिजली, पानी व तहसील</span>
+                </div>
+              </label>
+
+              <label class="cursor-pointer border-2 rounded-2xl p-4 flex items-start gap-3 transition border-slate-200 hover:border-slate-300" data-auth="MINISTRY">
+                <input type="radio" name="targetAuthority" value="MINISTRY" onchange="selectAuthorityCard('MINISTRY')" class="mt-1 accent-[#F97316]">
+                <div>
+                  <span class="font-extrabold text-sm text-[#0B192C] block">केंद्रीय मंत्रालय (Railways / EPFO / RBI / NHAI)</span>
+                  <span class="text-xs text-slate-500">CPGRAMS सेंट्रल मिनिस्ट्री डायरेक्ट गेटवे</span>
+                </div>
+              </label>
+
+              <label class="cursor-pointer border-2 rounded-2xl p-4 flex items-start gap-3 transition border-slate-200 hover:border-slate-300" data-auth="VIGILANCE">
+                <input type="radio" name="targetAuthority" value="VIGILANCE" onchange="selectAuthorityCard('VIGILANCE')" class="mt-1 accent-[#F97316]">
+                <div>
+                  <span class="font-extrabold text-sm text-[#0B192C] block">सतर्कता आयोग / लोकपाल (Anti-Corruption)</span>
+                  <span class="text-xs text-slate-500">रिश्वत व भ्रष्टाचार की 100% गोपनीय शिकायत</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-extrabold text-slate-700 mb-1.5 hc-muted">प्राथमिकता स्तर (Urgency Level)</label>
+              <select id="urgencyLevel" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white font-semibold text-sm">
+                <option value="Normal (7 Days SLA)">सामान्य (Normal - 7 Days SLA)</option>
+                <option value="High Priority (72 Hours SLA)" selected>उच्च प्राथमिकता (High Priority - 72 Hours SLA)</option>
+                <option value="Emergency / Medical / Safety (24 Hours SLA)">अति-आवश्यक / आपातकालीन (Emergency - 24 Hours SLA)</option>
+              </select>
+            </div>
+
+            <div class="flex items-center">
+              <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-200 bg-slate-50 w-full cursor-pointer">
+                <input type="checkbox" id="anonymousCheck" class="w-4 h-4 accent-[#F97316]">
+                <div>
+                  <span class="text-xs font-extrabold text-slate-800 block">मेरी पहचान गोपनीय रखें (Whistleblower Mode)</span>
+                  <span class="text-[11px] text-slate-500">भ्रष्टाचार मामलों में अधिकारी को नाम नहीं दिखेगा</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-100 flex justify-end">
+            <button type="button" onclick="goToStep(2)" class="bg-[#F97316] hover:bg-orange-600 text-white font-extrabold px-7 py-3 rounded-xl flex items-center gap-2 shadow-md transition cursor-pointer">
+              <span>अगला चरण: नागरिक सत्यापन</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 2: REAL CITIZEN ACCOUNT AUTHENTICATION -->
+        <div id="wizardStep2" class="p-6 sm:p-8 space-y-6 hidden">
+          <div class="rounded-2xl border border-blue-200 bg-blue-50 p-5">
+            <div class="flex items-start gap-3">
+              <i data-lucide="shield-check" class="w-7 h-7 text-blue-800 shrink-0"></i>
+              <div>
+                <h4 class="font-extrabold text-slate-900">नागरिक खाते से सत्यापन</h4>
+                <p class="text-sm text-slate-700 mt-1">यह चरण आपके JAN NIVARAN Citizen Account की login स्थिति जाँचता है। यह DigiLocker या सरकारी पहचान का सत्यापन नहीं है। शिकायत दर्ज करने के लिए Citizen Login आवश्यक है।</p>
+              </div>
+            </div>
+          </div>
+          <div id="lodgeCitizenSession" class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+            <p class="text-sm font-bold text-slate-700">Login स्थिति जाँची जा रही है...</p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <button type="button" onclick="openAuthModal('login')" class="bg-blue-900 hover:bg-blue-800 text-white font-extrabold px-5 py-3 rounded-xl">Citizen Login / Register</button>
+            <button type="button" onclick="refreshLodgeCitizenSession()" class="border border-slate-300 hover:bg-slate-100 text-slate-800 font-bold px-5 py-3 rounded-xl">Login स्थिति Refresh करें</button>
+          </div>
+          <div class="pt-4 border-t border-slate-100 flex justify-between">
+            <button type="button" onclick="goToStep(1)" class="px-5 py-2.5 rounded-xl border border-slate-300 font-bold text-slate-700 hover:bg-slate-50">पिछला चरण</button>
+            <button type="button" onclick="goToStep(3)" class="bg-[#F97316] hover:bg-orange-600 text-white font-extrabold px-7 py-3 rounded-xl">अगला चरण: पता व पिनकोड</button>
+          </div>
+        </div>
+
+        <!-- STEP 3: LOCATION & INDIA POST PINCODE API -->
+        <div id="wizardStep3" class="p-6 sm:p-8 space-y-6 hidden">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-bold text-slate-700 mb-1 hc-muted">6-अंकों का पिनकोड (India Post Auto-Fill)</label>
+              <div class="flex gap-2">
+                <input type="text" id="pincodeInput" maxlength="6" oninput="lookupPincode(this.value)" placeholder="जैसे: 226001, 110001, 400001" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#1E3A8A] focus:outline-none font-bold">
+                <button type="button" onclick="fetchLiveGPS()" class="bg-blue-50 hover:bg-blue-100 text-[#1E3A8A] border border-blue-200 text-xs font-extrabold px-3 rounded-xl flex items-center gap-1 shrink-0 cursor-pointer" title="Fetch GPS">
+                  <i data-lucide="locate-fixed" class="w-4 h-4"></i> GPS
+                </button>
+              </div>
+              <p class="mt-2 text-xs text-slate-500">भारत के वैध 6-अंकों के PIN से उपलब्ध India Post रिकॉर्ड के अनुसार राज्य, जिला और पोस्ट ऑफिस भरें। PIN घर का exact GPS या हर गाँव/तहसील की पुष्टि नहीं करता।</p>
+              <div id="postOfficePickerWrap" class="hidden mt-3">
+                <label for="postOfficeSelect" class="block text-xs font-bold text-slate-700 mb-1">इस PIN से जुड़े पोस्ट ऑफिस / क्षेत्र चुनें</label>
+                <select id="postOfficeSelect" onchange="selectPincodePostOffice(this.value)" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm"></select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-bold text-slate-700 mb-1 hc-muted">राज्य / केंद्र शासित प्रदेश (State/UT)</label>
+              <select id="stateSelect" onchange="onManualStateChange()" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white font-semibold" required>
+<option value="">राज्य / केंद्र शासित प्रदेश चुनें</option>
+<option value="Andhra Pradesh">आंध्र प्रदेश (Andhra Pradesh)</option>
+<option value="Arunachal Pradesh">अरुणाचल प्रदेश (Arunachal Pradesh)</option>
+<option value="Assam">असम (Assam)</option>
+<option value="Bihar">बिहार (Bihar)</option>
+<option value="Chhattisgarh">छत्तीसगढ़ (Chhattisgarh)</option>
+<option value="Goa">गोवा (Goa)</option>
+<option value="Gujarat">गुजरात (Gujarat)</option>
+<option value="Haryana">हरियाणा (Haryana)</option>
+<option value="Himachal Pradesh">हिमाचल प्रदेश (Himachal Pradesh)</option>
+<option value="Jharkhand">झारखंड (Jharkhand)</option>
+<option value="Karnataka">कर्नाटक (Karnataka)</option>
+<option value="Kerala">केरल (Kerala)</option>
+<option value="Madhya Pradesh">मध्य प्रदेश (Madhya Pradesh)</option>
+<option value="Maharashtra">महाराष्ट्र (Maharashtra)</option>
+<option value="Manipur">मणिपुर (Manipur)</option>
+<option value="Meghalaya">मेघालय (Meghalaya)</option>
+<option value="Mizoram">मिजोरम (Mizoram)</option>
+<option value="Nagaland">नागालैंड (Nagaland)</option>
+<option value="Odisha">ओडिशा (Odisha)</option>
+<option value="Punjab">पंजाब (Punjab)</option>
+<option value="Rajasthan">राजस्थान (Rajasthan)</option>
+<option value="Sikkim">सिक्किम (Sikkim)</option>
+<option value="Tamil Nadu">तमिलनाडु (Tamil Nadu)</option>
+<option value="Telangana">तेलंगाना (Telangana)</option>
+<option value="Tripura">त्रिपुरा (Tripura)</option>
+<option value="Uttar Pradesh">उत्तर प्रदेश (Uttar Pradesh)</option>
+<option value="Uttarakhand">उत्तराखंड (Uttarakhand)</option>
+<option value="West Bengal">पश्चिम बंगाल (West Bengal)</option>
+<option value="Andaman and Nicobar Islands">अंडमान और निकोबार द्वीपसमूह (Andaman and Nicobar Islands)</option>
+<option value="Chandigarh">चंडीगढ़ (Chandigarh)</option>
+<option value="Dadra and Nagar Haveli and Daman and Diu">दादरा और नगर हवेली और दमन और दीव (Dadra and Nagar Haveli and Daman and Diu)</option>
+<option value="Delhi (NCT)">दिल्ली (राष्ट्रीय राजधानी क्षेत्र) (Delhi (NCT))</option>
+<option value="Jammu and Kashmir">जम्मू और कश्मीर (Jammu and Kashmir)</option>
+<option value="Ladakh">लद्दाख (Ladakh)</option>
+<option value="Lakshadweep">लक्षद्वीप (Lakshadweep)</option>
+<option value="Puducherry">पुडुचेरी (Puducherry)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="pincodeGeoBanner" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-3.5 text-xs sm:text-sm text-emerald-900 font-semibold flex items-center gap-2">
+            <i data-lucide="map-pin" class="w-5 h-5 text-[#059669] shrink-0"></i>
+            <span id="pincodeGeoText"></span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-bold text-slate-700 mb-1 hc-muted" for="districtInput">जिला (District)</label>
+              <input list="districtOptions" type="text" id="districtInput" placeholder="राज्य चुनें या PIN डालें" autocomplete="address-level2" class="w-full px-4 py-3 rounded-xl border border-slate-300 font-medium">
+              <datalist id="districtOptions"></datalist>
+            </div>
+            <div>
+              <label class="block text-sm font-bold text-slate-700 mb-1 hc-muted" for="tehsilInput">तहसील / Sub-District</label>
+              <input list="tehsilOptions" type="text" id="tehsilInput" placeholder="तहसील / Sub-district" class="w-full px-4 py-3 rounded-xl border border-slate-300 font-medium">
+              <datalist id="tehsilOptions"></datalist>
+            </div>
+            <div>
+              <label class="block text-sm font-bold text-slate-700 mb-1 hc-muted" for="postOfficeInput">पोस्ट ऑफिस (Post Office)</label>
+              <input list="postOfficeOptions" type="text" id="postOfficeInput" placeholder="Post Office चुनें या लिखें" class="w-full px-4 py-3 rounded-xl border border-slate-300 font-medium">
+              <datalist id="postOfficeOptions"></datalist>
+            </div>
+            <div>
+              <label class="block text-sm font-bold text-slate-700 mb-1 hc-muted" for="villageInput">गाँव / शहर / वार्ड (Village / Town / Ward)</label>
+              <input list="villageOptions" type="text" id="villageInput" placeholder="गाँव / शहर / वार्ड का नाम" class="w-full px-4 py-3 rounded-xl border border-slate-300 font-medium">
+              <datalist id="villageOptions"></datalist>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-sm font-bold text-slate-700 mb-1 hc-muted" for="wardInput">मोहल्ला / सड़क / मकान नंबर (वैकल्पिक)</label>
+              <input type="text" id="wardInput" placeholder="मकान नंबर, सड़क, मोहल्ला या ग्राम पंचायत" class="w-full px-4 py-3 rounded-xl border border-slate-300 font-medium">
+            </div>
+          </div>
+          <p class="text-xs text-slate-500">PIN lookup से India Post में उपलब्ध राज्य, जिला और पोस्ट ऑफिस विवरण भरेंगे। तहसील / गाँव तभी auto-fill होंगे जब स्रोत में उनका रिकॉर्ड उपलब्ध होगा; अन्यथा आप स्वयं भर सकते हैं।</p>
+
+          <div class="pt-4 border-t border-slate-100 flex justify-between">
+            <button type="button" onclick="goToStep(2)" class="px-5 py-2.5 rounded-xl border border-slate-300 font-bold text-slate-700 hover:bg-slate-50 flex items-center gap-1 cursor-pointer">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i> पिछला चरण
+            </button>
+            <button type="button" onclick="goToStep(4)" class="bg-[#F97316] hover:bg-orange-600 text-white font-extrabold px-7 py-3 rounded-xl flex items-center gap-2 shadow-md transition cursor-pointer">
+              <span>अगला चरण: शिकायत विवरण</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 4: DETAILS, BHASHINI VOICE, AI DRAFT ENHANCER & SUBMIT -->
+        <form id="wizardStep4" onsubmit="submitGrievanceForm(event)" class="p-6 sm:p-8 space-y-5 hidden">
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1 hc-muted">संबंधित मंत्रालय / विभाग (Department) *</label>
+            <input id="departmentSearchInput" type="search" autocomplete="off" placeholder="मंत्रालय / विभाग खोजें — जैसे शिक्षा, रेलवे, कृषि, पुलिस..." oninput="filterComplaintDepartments(this.value)" class="w-full mb-2 px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm" aria-label="मंत्रालय या विभाग खोजें">
+            <select id="departmentSelect" required class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white font-semibold text-sm">
+              <option value="">विभाग लोड हो रहे हैं...</option>
+            </select>
+            <p id="departmentLoadMessage" class="mt-1 text-xs text-slate-500">केंद्र सरकार, राज्य/UT और स्थानीय निकाय के विभाग डेटाबेस से लोड होंगे। विभाग का आधिकारिक नाम/वर्ग देखें।</p>
+          </div>
+
+          <div>
+            <label class="block text-sm font-bold text-slate-700 mb-1 hc-muted">शिकायत का विषय (Subject) *</label>
+            <input type="text" id="subjectInput" required placeholder="संक्षेप में अपनी समस्या लिखें..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#1E3A8A] focus:outline-none font-semibold">
+          </div>
+
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <label class="text-sm font-bold text-slate-700 hc-muted">विस्तृत विवरण (Detailed Application) *</label>
+              <div class="flex flex-wrap items-center gap-2">
+                <!-- Bhashini Voice-to-Text -->
+                <button type="button" onclick="triggerBhashiniVoice()" id="voiceBtn" class="bg-[#1E3A8A] hover:bg-blue-800 text-white text-xs font-bold px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition cursor-pointer">
+                  <i data-lucide="mic" class="w-3.5 h-3.5 text-amber-300"></i>
+                  <span>बोलकर लिखें (Bhashini AI)</span>
+                </button>
+                <!-- AI Official Letter Enhancer -->
+                <button type="button" onclick="enhanceDraftWithAI()" class="bg-purple-700 hover:bg-purple-800 text-white text-xs font-bold px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition cursor-pointer">
+                  <i data-lucide="wand-2" class="w-3.5 h-3.5 text-amber-300"></i>
+                  <span>AI से औपचारिक पत्र बनाएं</span>
+                </button>
+              </div>
+            </div>
+            <textarea id="descriptionInput" rows="5" required placeholder="अपनी समस्या का पूरा विवरण, स्थान, दिनांक और यदि पहले कोई शिकायत की हो तो उसका संदर्भ लिखें..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-[#1E3A8A] focus:outline-none text-sm leading-relaxed"></textarea>
+          </div>
+
+          <!-- Evidence Attachment -->
+          <div class="border-2 border-dashed border-slate-300 rounded-2xl p-4 bg-slate-50 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-blue-100 text-[#1E3A8A] flex items-center justify-center shrink-0">
+                <i data-lucide="paperclip" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <p id="fileNameDisplay" class="text-sm font-bold text-slate-800">समर्थन में दस्तावेज़ संलग्न करें (वैकल्पिक)</p>
+                <p class="text-xs text-slate-500">PDF, JPG, PNG, DOCX, XLSX • अधिकतम 5 फाइलें • प्रत्येक 10 MB तक</p>
+              </div>
+            </div>
+            <label for="complaintFilesInput" class="bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 text-xs font-extrabold px-4 py-2.5 rounded-xl cursor-pointer shrink-0">
+              <i data-lucide="upload" class="inline w-4 h-4 mr-1"></i> दस्तावेज़ चुनें
+              <input id="complaintFilesInput" type="file" class="hidden" accept=".pdf,.jpg,.jpeg,.png,.docx,.xlsx" multiple onchange="handleFileSelect(this)">
+            </label>
+          </div>
+
+          <div class="pt-4 border-t border-slate-100 flex justify-between">
+            <button type="button" onclick="goToStep(3)" class="px-5 py-2.5 rounded-xl border border-slate-300 font-bold text-slate-700 hover:bg-slate-50 flex items-center gap-1 cursor-pointer">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i> पिछला चरण
+            </button>
+            <button type="submit" class="bg-gradient-to-r from-[#059669] to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white font-extrabold px-8 py-3.5 rounded-xl flex items-center gap-2 shadow-lg transition cursor-pointer">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span>शिकायत सबमिट करें</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- JAN NIVARAN • DIGITAL RECEIPT RECEIPT (Shown after submission) -->
+      <div id="receiptContainer" class="hidden mt-6">
+        <div id="printableReceipt" class="bg-white rounded-3xl shadow-2xl border-2 border-[#0B192C] p-6 sm:p-8 relative overflow-hidden">
+          <div class="tricolor-bar absolute top-0 left-0 right-0"></div>
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-200 mt-2">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-xl bg-[#0B192C] text-white flex items-center justify-center">
+                <i data-lucide="landmark" class="w-6 h-6 text-amber-400"></i>
+              </div>
+              <div>
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#F97316]">JAN NIVARAN • DIGITAL RECEIPT</span>
+                <h3 class="text-xl font-extrabold text-[#0B192C]">जन निवारण — राष्ट्रीय पावती रसीद</h3>
+              </div>
+            </div>
+            <!-- Simulated QR Verification Box -->
+            <div class="flex items-center gap-3 bg-slate-50 border border-slate-200 p-2.5 rounded-xl">
+              <div class="w-12 h-12 bg-[#0B192C] text-white rounded-lg flex items-center justify-center">
+                <i data-lucide="qr-code" class="w-8 h-8"></i>
+              </div>
+              <div class="text-xs">
+                <span class="font-extrabold text-slate-900 block">Database Receipt</span>
+                <span class="text-slate-500">JAN NIVARAN Record</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="my-6 bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="text-xs font-bold text-emerald-800 uppercase">आपकी वास्तविक JAN NIVARAN शिकायत संख्या:</span>
+              <p id="receiptGrievanceId" class="text-2xl sm:text-3xl font-extrabold text-[#0B192C] tracking-wide mt-0.5">JN-PMO-2026-84920</p>
+            </div>
+            <span class="px-3.5 py-1.5 rounded-full bg-[#059669] text-white text-xs font-extrabold">
+              ✓ JAN NIVARAN में दर्ज
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm bg-slate-50 p-5 rounded-2xl border border-slate-200">
+            <div>
+              <span class="text-xs text-slate-500 block">JAN NIVARAN विभागीय रिकॉर्ड:</span>
+              <strong id="receiptAuthority" class="text-[#0B192C]">प्रधानमंत्री कार्यालय (PMO India)</strong>
+            </div>
+            <div>
+              <span class="text-xs text-slate-500 block">आवेदक का नाम:</span>
+              <strong id="receiptCitizen" class="text-[#0B192C]">राजकुमार वर्मा</strong>
+            </div>
+            <div>
+              <span class="text-xs text-slate-500 block">राज्य व जिला:</span>
+              <strong id="receiptLocation" class="text-[#0B192C]">Uttar Pradesh • Lucknow (226001)</strong>
+            </div>
+            <div>
+              <span class="text-xs text-slate-500 block">निर्धारित SLA समय-सीमा:</span>
+              <strong id="receiptSla" class="text-[#F97316]">72 घंटे (High Priority)</strong>
+            </div>
+            <div class="sm:col-span-2">
+              <span class="text-xs text-slate-500 block">शिकायत का विषय:</span>
+              <strong id="receiptSubject" class="text-slate-900">...</strong>
+            </div>
+          </div>
+
+          <div class="mt-6 flex flex-wrap items-center justify-between gap-3 no-print">
+            <button onclick="window.print()" class="bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-bold px-5 py-3 rounded-xl flex items-center gap-2 cursor-pointer">
+              <i data-lucide="printer" class="w-4 h-4"></i> रसीद प्रिंट / PDF सेव करें
+            </button>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="trackNewlyCreated()" class="bg-[#1E3A8A] hover:bg-blue-800 text-white text-xs sm:text-sm font-extrabold px-5 py-3 rounded-xl flex items-center gap-2 shadow cursor-pointer">
+                <i data-lucide="map-pin" class="w-4 h-4"></i> लाइव स्थिति ट्रैक करें
+              </button>
+              <button onclick="resetWizard()" class="bg-orange-100 hover:bg-orange-200 text-[#F97316] text-xs sm:text-sm font-extrabold px-5 py-3 rounded-xl cursor-pointer">
+                नई शिकायत दर्ज करें
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: LIVE TRACKER & ESCALATION ENGINE ==================== -->
+    <section id="view-track" class="tab-view hidden max-w-6xl mx-auto px-4 py-8">
+      <div class="mb-6">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0B192C] hc-muted">लाइव शिकायत ट्रैकर एवं उच्चाधिकारी अपील</h2>
+        <p class="text-sm text-slate-500 hc-muted">अपनी शिकायत की रीयल-टाइम प्रगति देखें, रिमाइंडर भेजें या सीधे उच्चाधिकारी (CMO / PMO) को एस्केलेट करें</p>
+      </div>
+
+      <!-- Search Box & Quick Sample Chips -->
+      <div class="bg-white rounded-2xl p-5 shadow-md border border-slate-200 mb-6 hc-card">
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input type="text" id="trackInputBox" placeholder="अपनी वास्तविक Complaint Number दर्ज करें (जैसे: JN-XXXXXXXXXXXX)" class="flex-1 px-4 py-3 rounded-xl border border-slate-300 font-extrabold uppercase text-slate-900 focus:ring-2 focus:ring-[#1E3A8A] focus:outline-none">
+          <button onclick="searchGrievanceById()" class="bg-[#1E3A8A] hover:bg-blue-800 text-white font-extrabold px-6 py-3 rounded-xl flex items-center justify-center gap-2 cursor-pointer">
+            <i data-lucide="search" class="w-4 h-4"></i>
+            <span>स्थिति खोजें</span>
+          </button>
+        </div>
+
+        <div class="mt-4 flex flex-wrap items-center gap-2" id="sampleChipsContainer">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- Tracked Grievance Detailed View -->
+      <div id="trackerResultGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Left 2 Columns: Visual Progress Timeline -->
+        <div class="lg:col-span-2 bg-white rounded-3xl p-6 shadow-md border border-slate-200 hc-card">
+          <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="trkIdBadge" class="text-xs font-extrabold px-3 py-1 rounded-lg bg-[#0B192C] text-white">JN-PMO-2026-90412</span>
+                <span id="trkAuthBadge" class="text-xs font-extrabold px-3 py-1 rounded-lg bg-orange-100 text-[#F97316]">PMO INDIA DIRECT</span>
+                <span id="trkDateText" class="text-xs text-slate-500 font-medium">दिनांक: 01 Dec 2026</span>
+              </div>
+              <h3 id="trkSubjectText" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-2 hc-muted">...</h3>
+              <p id="trkMetaText" class="text-xs text-slate-500 mt-1 hc-muted">...</p>
+            </div>
+            <span id="trkStatusPill" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase bg-amber-100 text-amber-800">
+              ● In Progress
+            </span>
+          </div>
+
+          <!-- Visual Step-by-Step Timeline -->
+          <div id="trkTimelineContainer" class="mt-6 space-y-6">
+            <!-- Timeline Steps Injected by JS -->
+          </div>
+        </div>
+
+        <!-- Right Column: Authority Box, Escalation Engine & Rating -->
+        <div class="space-y-5">
+          <div class="bg-white rounded-3xl p-5 shadow-md border border-slate-200 hc-card">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">ASSIGNED NODAL AUTHORITY</span>
+            <div class="flex items-start gap-3 mt-3 mb-4">
+              <div class="w-11 h-11 rounded-2xl bg-blue-50 text-[#1E3A8A] flex items-center justify-center shrink-0">
+                <i data-lucide="user-check" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <h4 id="trkOfficerName" class="text-sm font-extrabold text-slate-900 hc-muted">...</h4>
+                <p id="trkOfficerRole" class="text-xs text-slate-500 hc-muted">...</p>
+              </div>
+            </div>
+
+            <div id="trkSlaBox" class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 mb-4 text-xs font-bold text-amber-900 flex items-center gap-2">
+              <i data-lucide="clock" class="w-4 h-4 text-amber-600 shrink-0"></i>
+              <span id="trkSlaText">SLA काउंटडाउन: 42 घंटे शेष</span>
+            </div>
+
+            <!-- Action Buttons: Send Reminder & Appeal to Higher Authority -->
+            <div id="trkActionButtons" class="space-y-2.5">
+              <button onclick="sendReminderAlert()" class="w-full bg-[#F97316] hover:bg-orange-600 text-white font-extrabold py-3 px-4 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 shadow transition cursor-pointer">
+                <i data-lucide="bell-ring" class="w-4 h-4"></i>
+                <span id="reminderBtnText">अधिकारी को रिमाइंडर भेजें (0)</span>
+              </button>
+
+              <button onclick="escalateToHigherAuthority()" id="escalateHigherBtn" class="w-full bg-[#0B192C] hover:bg-slate-800 text-white font-extrabold py-3 px-4 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 shadow transition cursor-pointer">
+                <i data-lucide="arrow-up-circle" class="w-4 h-4 text-amber-400"></i>
+                <span>संतुष्ट नहीं? उच्चाधिकारी (CMO / PMO) को अपील करें</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Citizen Feedback Card -->
+          <div class="bg-white rounded-3xl p-5 shadow-md border border-slate-200 hc-card">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">CITIZEN AUDIT &amp; RATING</span>
+            <p class="text-xs text-slate-600 mt-1 mb-3 hc-muted">समाधान की गुणवत्ता पर अपनी रेटिंग दें:</p>
+            <div class="flex items-center gap-1.5 mb-3" id="starRatingRow">
+              <button onclick="setRatingStars(1)" class="star-btn text-amber-400 cursor-pointer"><i data-lucide="star" class="w-6 h-6 fill-amber-400"></i></button>
+              <button onclick="setRatingStars(2)" class="star-btn text-amber-400 cursor-pointer"><i data-lucide="star" class="w-6 h-6 fill-amber-400"></i></button>
+              <button onclick="setRatingStars(3)" class="star-btn text-amber-400 cursor-pointer"><i data-lucide="star" class="w-6 h-6 fill-amber-400"></i></button>
+              <button onclick="setRatingStars(4)" class="star-btn text-amber-400 cursor-pointer"><i data-lucide="star" class="w-6 h-6 fill-amber-400"></i></button>
+              <button onclick="setRatingStars(5)" class="star-btn text-amber-400 cursor-pointer"><i data-lucide="star" class="w-6 h-6 fill-amber-400"></i></button>
+            </div>
+            <input type="text" id="feedbackNoteInput" placeholder="अपनी प्रतिक्रिया लिखें..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs mb-2.5">
+            <button onclick="submitCitizenFeedback()" class="w-full bg-[#059669] hover:bg-emerald-700 text-white text-xs font-extrabold py-2.5 rounded-xl transition cursor-pointer">
+              फीडबैक दर्ज करें
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: LIVE NATIONAL DASHBOARD ==================== -->
+    <section id="view-dashboard" class="tab-view hidden max-w-7xl mx-auto px-4 py-8">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <div>
+          <div class="flex items-center gap-2 mb-2"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span><span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">LIVE DATABASE CONNECTED</span></div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0B192C] hc-muted">National Command Centre</h2>
+          <p class="text-sm text-slate-500 hc-muted">भारत के सभी 28 States और 8 Union Territories का live complaint dashboard</p>
+        </div>
+        <div class="flex flex-wrap gap-2 items-center">
+          <span id="nationalDashboardUpdated" class="text-xs text-slate-500">डेटा लोड हो रहा है...</span>
+          <button type="button" onclick="loadNationalDashboard(true)" class="px-4 py-2.5 rounded-xl bg-[#0B192C] text-white text-sm font-bold hover:bg-blue-900">↻ Refresh</button>
+        </div>
+      </div>
+
+      <div id="nationalDashboardError" class="hidden mb-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700"></div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4 mb-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm"><p class="text-xs font-bold text-slate-500">TOTAL COMPLAINTS</p><p id="nationalTotal" class="text-3xl font-extrabold text-[#0B192C] mt-2">—</p></div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm"><p class="text-xs font-bold text-slate-500">PENDING</p><p id="nationalPending" class="text-3xl font-extrabold text-amber-600 mt-2">—</p></div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm"><p class="text-xs font-bold text-slate-500">IN PROGRESS</p><p id="nationalInProgress" class="text-3xl font-extrabold text-blue-700 mt-2">—</p></div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm"><p class="text-xs font-bold text-slate-500">RESOLVED</p><p id="nationalResolved" class="text-3xl font-extrabold text-emerald-700 mt-2">—</p></div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm"><p class="text-xs font-bold text-slate-500">RESOLUTION RATE</p><p id="nationalResolutionRate" class="text-3xl font-extrabold text-violet-700 mt-2">—</p></div>
+      </div>
+
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden hc-card">
+        <div class="p-5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <div><h3 class="text-lg font-extrabold text-[#0B192C]">All States & Union Territories</h3><p class="text-xs text-slate-500 mt-1">Zero complaints वाले State/UT भी हमेशा सूची में दिखाई देंगे</p></div>
+          <div class="flex flex-wrap items-center gap-2"><span id="nationalRegionCount" class="text-xs font-bold rounded-full bg-blue-50 text-blue-800 px-3 py-2">36 / 36 Regions</span><input id="nationalStateSearch" type="search" oninput="filterStateTable(this.value)" placeholder="Search State / UT..." class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold w-full sm:w-64"></div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[900px]">
+            <thead><tr class="bg-[#0B192C] text-white text-xs uppercase tracking-wider">
+              <th class="py-4 px-5">Rank</th><th class="py-4 px-5">State / Union Territory</th><th class="py-4 px-5">Type</th><th class="py-4 px-5">Total</th><th class="py-4 px-5">Pending</th><th class="py-4 px-5">In Progress</th><th class="py-4 px-5">Resolved</th><th class="py-4 px-5">Rejected</th><th class="py-4 px-5">Resolution Rate</th>
+            </tr></thead>
+            <tbody id="stateLeaderboardBody" class="divide-y divide-slate-100 text-sm"><tr><td colspan="9" class="py-8 text-center text-slate-500">Live data loading...</td></tr></tbody>
+          </table>
+        </div>
+        <div class="p-4 border-t border-slate-100 text-xs text-slate-500 flex flex-wrap justify-between gap-2"><span>Source: JAN NIVARAN MySQL database</span><span>Auto refresh: every 30 seconds</span></div>
+      </div>
+
+      <div class="grid grid-cols-1 xl:grid-cols-2 gap-5 mt-6">
+        <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="p-5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+            <div><h3 class="text-lg font-extrabold text-[#0B192C]">District-wise Complaint Analytics</h3><p class="text-xs text-slate-500 mt-1">चयनित State के वास्तविक जिला-वार रिकॉर्ड</p></div>
+            <select id="districtStateFilter" onchange="loadDistrictAnalytics()" class="px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold"><option value="">All States / UTs</option></select>
+          </div>
+          <div class="overflow-x-auto max-h-[460px] overflow-y-auto"><table class="w-full text-left min-w-[560px]"><thead class="sticky top-0 bg-[#0B192C] text-white text-xs"><tr><th class="p-3">#</th><th class="p-3">State</th><th class="p-3">District</th><th class="p-3">Total</th><th class="p-3">Pending</th><th class="p-3">Resolved</th></tr></thead><tbody id="districtAnalyticsBody" class="divide-y divide-slate-100 text-sm"><tr><td colspan="6" class="p-6 text-center text-slate-500">Loading real database data...</td></tr></tbody></table></div>
+          <p id="districtAnalyticsMeta" class="p-3 text-xs text-slate-500 border-t border-slate-100">Source: JAN NIVARAN MySQL database</p>
+        </div>
+        <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="p-5 border-b border-slate-200"><h3 class="text-lg font-extrabold text-[#0B192C]">Department-wise Complaint Analytics</h3><p class="text-xs text-slate-500 mt-1">Active departments और उनके वास्तविक complaint records</p></div>
+          <div class="overflow-x-auto max-h-[460px] overflow-y-auto"><table class="w-full text-left min-w-[560px]"><thead class="sticky top-0 bg-[#0B192C] text-white text-xs"><tr><th class="p-3">#</th><th class="p-3">Department</th><th class="p-3">Total</th><th class="p-3">Pending</th><th class="p-3">In Progress</th><th class="p-3">Resolved</th></tr></thead><tbody id="departmentAnalyticsBody" class="divide-y divide-slate-100 text-sm"><tr><td colspan="6" class="p-6 text-center text-slate-500">Loading real database data...</td></tr></tbody></table></div>
+          <p id="departmentAnalyticsMeta" class="p-3 text-xs text-slate-500 border-t border-slate-100">Source: JAN NIVARAN MySQL database</p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==================== VIEW: ADMIN CONTROL PANEL ==================== -->
+    <section id="view-admin" class="tab-view hidden max-w-7xl mx-auto px-4 py-8">
+      <div class="mb-6">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0B192C]">Admin Control Panel</h2>
+        <p class="text-sm text-slate-500">JAN NIVARAN शिकायत प्रबंधन एवं अधिकारी प्रशासन</p>
+        <div class="mt-3 flex flex-wrap gap-2 text-xs font-bold">
+          <span class="rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5 text-blue-900">Central Control Room</span>
+          <span class="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-emerald-800">Complaint Monitoring</span>
+          <span class="rounded-full border border-orange-200 bg-orange-50 px-3 py-1.5 text-orange-800">Officer Allocation</span>
+        </div>
+      </div>
+      <div id="adminLoginPanel" class="max-w-md mx-auto bg-white rounded-3xl border border-slate-200 shadow-lg p-6 sm:p-8">
+        <h3 class="text-xl font-extrabold text-[#0B192C] mb-2">Administrator Login</h3>
+        <p class="text-sm text-slate-500 mb-5">केवल अधिकृत Admin account से लॉगिन करें।</p>
+        <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+          <div><label for="adminMobile" class="block text-sm font-bold text-slate-700 mb-1">Registered Mobile Number</label><input id="adminMobile" type="tel" maxlength="15" required autocomplete="username" placeholder="Admin mobile number" class="w-full border border-slate-300 rounded-xl p-3"></div>
+          <div><label for="adminPassword" class="block text-sm font-bold text-slate-700 mb-1">Password</label><input id="adminPassword" type="password" required autocomplete="current-password" placeholder="Admin password" class="w-full border border-slate-300 rounded-xl p-3"></div>
+          <button id="adminLoginButton" type="submit" class="w-full bg-blue-900 hover:bg-blue-800 text-white rounded-xl p-3 font-bold">Admin Login</button>
+        </form>
+      </div>
+      <div id="adminDashboardPanel" class="hidden space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-white rounded-2xl border border-slate-200 p-5">
+          <div><h3 class="text-xl font-extrabold text-[#0B192C]">Admin Dashboard</h3><p id="adminWelcome" class="text-sm text-slate-500">सभी नागरिक शिकायतों एवं अधिकारियों का प्रबंधन</p></div>
+          <div class="flex flex-wrap gap-2">
+            <button id="refreshAdminPanelButton" type="button" onclick="refreshAdminPanel()" class="bg-blue-900 hover:bg-blue-800 text-white font-bold px-4 py-2.5 rounded-xl">Refresh All Data</button>
+            <button type="button" onclick="adminLogout()" class="bg-red-600 hover:bg-red-700 text-white font-bold px-4 py-2.5 rounded-xl">Admin Logout</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-white rounded-2xl border p-5"><p class="text-sm text-slate-500">Unassigned Complaints</p><p id="adminTotal" class="text-3xl font-extrabold text-[#0B192C] mt-2">0</p></div>
+          <div class="bg-white rounded-2xl border p-5"><p class="text-sm text-slate-500">Submitted</p><p id="adminSubmitted" class="text-3xl font-extrabold text-blue-700 mt-2">0</p></div>
+          <div class="bg-white rounded-2xl border p-5"><p class="text-sm text-slate-500">Resolved</p><p id="adminResolved" class="text-3xl font-extrabold text-emerald-700 mt-2">0</p></div>
+        </div>
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5">
+          <h3 class="text-lg font-extrabold text-[#0B192C] mb-4">Create Officer Account</h3>
+          <form id="createOfficerForm" onsubmit="createOfficer(event)" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <input name="full_name" required placeholder="Officer full name" class="border rounded-xl p-3">
+            <input name="mobile" type="tel" required placeholder="Mobile number" class="border rounded-xl p-3">
+            <input name="email" type="email" placeholder="Email (optional)" class="border rounded-xl p-3">
+            <input name="employee_code" required placeholder="Employee ID e.g. JN-OFF-001" class="border rounded-xl p-3">
+            <input name="designation" placeholder="Designation" class="border rounded-xl p-3">
+            <div class="md:col-span-2 grid grid-cols-1 gap-2">
+              <label for="officerDepartmentSearch" class="text-sm font-bold text-slate-700">Search Government Department / Ministry / State Office</label>
+              <input id="officerDepartmentSearch" type="search" oninput="filterOfficerDepartments(this.value)" placeholder="Search: Education, Police, Agriculture, Finance, Uttar Pradesh..." class="border rounded-xl p-3">
+              <select name="department_id" id="officerDepartmentSelect" required class="border rounded-xl p-3"><option value="">Select Department / Government Office</option></select>
+              <p class="text-xs text-slate-500">सूची में केंद्र सरकार, राज्य/केंद्र शासित प्रदेश और स्थानीय निकायों के विभाग श्रेणीवार दिए गए हैं।</p>
+            </div>
+            <input name="password" type="password" minlength="8" required placeholder="Temporary password (min 8 characters)" class="border rounded-xl p-3 md:col-span-2">
+            <button id="createOfficerButton" type="submit" class="md:col-span-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl p-3">Create Officer Account</button>
+          </form>
+        </div>
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4"><div><h3 class="text-lg font-extrabold text-[#0B192C]">Officer Directory</h3><p class="text-sm text-slate-500">पंजीकृत अधिकारियों की सूची • यहाँ से Officer account delete भी कर सकते हैं</p></div><button onclick="loadAdminOfficers()" class="bg-blue-900 text-white rounded-xl px-4 py-2 font-bold">↻ Refresh Officers</button></div>
+          <div id="adminOfficersList" class="space-y-2 text-sm text-slate-500">अधिकारी सूची लोड करें।</div>
+        </div>
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4"><div><h3 class="text-lg font-extrabold text-[#0B192C]">Citizen Directory</h3><p class="text-sm text-slate-500">सभी नागरिक खातों की सूची • Delete करने पर नागरिक और उससे जुड़ी सभी शिकायतें, History, Feedback व Documents स्थायी रूप से हटेंगे।</p></div><div class="flex flex-wrap gap-2"><input id="adminCitizenSearch" type="search" oninput="filterAdminCitizens(this.value)" placeholder="Search name / mobile / email" class="border rounded-xl px-3 py-2"><button type="button" onclick="loadAdminCitizens()" class="bg-blue-900 text-white rounded-xl px-4 py-2 font-bold">↻ Refresh Citizens</button></div></div>
+          <div id="adminCitizensList" class="space-y-2 text-sm text-slate-500">Citizen list load karein.</div>
+        </div>
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4"><div><h3 class="text-lg font-extrabold text-[#0B192C]">Unassigned Citizen Complaints</h3><p class="text-sm text-slate-500">यहाँ केवल बिना आवंटित शिकायतें दिखेंगी। Assign होते ही शिकायत इस सूची से हटकर संबंधित Officer Desk में दिखाई देगी।</p></div><button onclick="loadAdminComplaints()" class="bg-blue-900 text-white rounded-xl px-4 py-2 font-bold">↻ Refresh Complaints</button></div>
+          <div class="overflow-x-auto"><table class="w-full text-left min-w-[900px]"><thead><tr class="bg-slate-100 text-slate-700 text-xs"><th class="p-3">Complaint ID</th><th class="p-3">Citizen</th><th class="p-3">Department</th><th class="p-3">Subject</th><th class="p-3">Status</th><th class="p-3">Assign Officer / Delete</th></tr></thead><tbody id="adminComplaintsBody" class="divide-y text-sm"><tr><td colspan="6" class="p-4 text-center text-slate-500">Admin login के बाद शिकायतें दिखाई देंगी।</td></tr></tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: REAL OFFICER DESK ==================== -->
+    <section id="view-officer" class="tab-view hidden max-w-6xl mx-auto px-4 py-8">
+      <div class="bg-gradient-to-r from-[#0B192C] to-[#1E3A8A] text-white rounded-2xl p-5 mb-6 flex flex-wrap items-center justify-between gap-4 shadow-md">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center text-amber-400"><i data-lucide="shield-check" class="w-6 h-6"></i></div>
+          <div>
+            <h3 class="font-extrabold text-base sm:text-lg">अधिकारी कार्य-डेस्क (Officer Desk)</h3>
+            <p class="text-xs text-slate-300">केवल आपके विभाग को आवंटित शिकायतें यहाँ दिखाई देंगी।</p>
+          </div>
+        </div>
+        <span class="text-xs bg-white/10 border border-white/20 rounded-lg px-3 py-2">Secure Officer Login</span>
+      </div>
+
+      <div id="officerLoginPanel" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 max-w-xl mx-auto">
+        <h4 class="text-xl font-extrabold text-slate-900 mb-1">अधिकारी लॉगिन</h4>
+        <p class="text-sm text-slate-500 mb-5">Admin द्वारा जारी Employee ID और password दर्ज करें।</p>
+        <form id="officerLoginForm" onsubmit="handleOfficerLogin(event)" class="space-y-4">
+          <div><label for="officerEmployeeCode" class="block text-sm font-bold text-slate-700 mb-1">Employee ID</label><input id="officerEmployeeCode" required autocomplete="username" class="w-full border border-slate-300 rounded-xl px-4 py-3" placeholder="उदाहरण: JN-OFF-001"></div>
+          <div><label for="officerPassword" class="block text-sm font-bold text-slate-700 mb-1">Password</label><input id="officerPassword" type="password" required autocomplete="current-password" class="w-full border border-slate-300 rounded-xl px-4 py-3" placeholder="अपना password दर्ज करें"></div>
+          <button id="officerLoginButton" type="submit" class="w-full bg-[#1E3A8A] hover:bg-blue-900 text-white font-extrabold rounded-xl px-5 py-3">Login to Officer Desk</button>
+        </form>
+      </div>
+
+      <div id="officerDashboard" class="hidden space-y-5">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-wrap items-center justify-between gap-3">
+          <div><p class="text-xs text-slate-500 font-bold">LOGGED IN OFFICER</p><h4 id="officerWelcome" class="text-lg font-extrabold text-slate-900">-</h4><p id="officerDepartment" class="text-sm text-slate-500">-</p></div>
+          <div class="flex gap-2"><button onclick="loadOfficerComplaints()" class="border border-slate-300 rounded-xl px-4 py-2 text-sm font-bold">↻ Refresh</button><button onclick="handleOfficerLogout()" class="bg-red-600 hover:bg-red-700 text-white rounded-xl px-4 py-2 text-sm font-bold">Logout</button></div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2"><h4 class="text-lg font-extrabold text-slate-900">आवंटित शिकायतें</h4><span id="officerComplaintCount" class="text-xs font-bold bg-blue-100 text-blue-900 rounded-lg px-3 py-2">0 शिकायतें</span></div>
+        <div id="officerListContainer" class="space-y-4"><div class="bg-white p-6 rounded-2xl text-slate-500">शिकायतें लोड हो रही हैं...</div></div>
+      </div>
+    </section>
+
+
+    <!-- ==================== VIEW: CITIZEN DASHBOARD ==================== -->
+    <section id="view-citizen" class="tab-view hidden max-w-7xl mx-auto px-4 py-8">
+      <div class="citizen-dashboard-hero rounded-3xl p-6 sm:p-8 text-white mb-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <p class="text-xs font-bold tracking-widest text-emerald-200 uppercase">Citizen Control Centre</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold mt-2">नागरिक डैशबोर्ड</h2>
+            <p class="text-sm text-blue-100 mt-2">नमस्कार, <span id="citizenWelcomeName" class="font-extrabold">Citizen</span> — अपनी शिकायतों और उनकी प्रगति को यहाँ देखें।</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="switchTab('lodge')" class="rounded-xl bg-orange-500 hover:bg-orange-600 px-4 py-3 text-sm font-extrabold shadow">+ नई शिकायत दर्ज करें</button>
+            <button type="button" onclick="loadCitizenDashboard()" class="rounded-xl border border-white/30 bg-white/10 hover:bg-white/20 px-4 py-3 text-sm font-bold">↻ Refresh Dashboard</button>
+            <button type="button" onclick="handleLogout()" class="rounded-xl border border-white/30 bg-white/10 hover:bg-white/20 px-4 py-3 text-sm font-bold">Logout</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
+        <div class="citizen-stat-card"><div class="flex items-center justify-between"><span>Total Complaints</span><i data-lucide="files" class="w-5 h-5 text-blue-700"></i></div><strong id="citizenStatTotal">—</strong><small>आपकी कुल दर्ज शिकायतें</small></div>
+        <div class="citizen-stat-card"><div class="flex items-center justify-between"><span>Pending</span><i data-lucide="clock-3" class="w-5 h-5 text-amber-600"></i></div><strong id="citizenStatPending">—</strong><small>कार्रवाई की प्रतीक्षा में</small></div>
+        <div class="citizen-stat-card"><div class="flex items-center justify-between"><span>In Progress</span><i data-lucide="activity" class="w-5 h-5 text-blue-700"></i></div><strong id="citizenStatProgress">—</strong><small>विभाग द्वारा प्रक्रिया जारी</small></div>
+        <div class="citizen-stat-card"><div class="flex items-center justify-between"><span>Resolved</span><i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-700"></i></div><strong id="citizenStatResolved">—</strong><small>निस्तारित शिकायतें</small></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="flex flex-wrap items-center justify-between gap-3 p-5 border-b border-slate-100">
+            <div><h3 class="text-lg font-extrabold text-slate-900">मेरी शिकायतें (My Complaints)</h3><p class="text-xs text-slate-500 mt-1">आपके खाते से दर्ज शिकायतों की सूची</p></div>
+            <input id="citizenComplaintSearch" type="search" oninput="filterCitizenComplaints(this.value)" placeholder="शिकायत खोजें..." class="rounded-xl border border-slate-300 px-3 py-2 text-sm w-full sm:w-56">
+          </div>
+          <div id="citizenComplaintsList" class="p-5 space-y-3"><p class="text-sm text-slate-500">शिकायतें लोड हो रही हैं...</p></div>
+        </div>
+
+        <aside class="space-y-6">
+          <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5">
+            <div class="flex items-center gap-2 mb-4"><i data-lucide="user-round" class="w-5 h-5 text-blue-800"></i><h3 class="font-extrabold text-slate-900">My Profile</h3></div>
+            <dl class="space-y-3 text-sm">
+              <div><dt class="text-xs text-slate-500">पूरा नाम</dt><dd id="citizenProfileName" class="font-bold text-slate-800">—</dd></div>
+              <div><dt class="text-xs text-slate-500">मोबाइल नंबर</dt><dd id="citizenProfileMobile" class="font-bold text-slate-800">—</dd></div>
+              <div><dt class="text-xs text-slate-500">Account Type</dt><dd class="font-bold text-emerald-700">Verified Citizen Login</dd></div>
+            </dl>
+            <p class="text-xs text-slate-500 mt-4 border-t pt-3">Profile editing सुविधा अगले चरण में जोड़ी जाएगी।</p>
+          </div>
+          <div class="bg-blue-50 border border-blue-100 rounded-3xl p-5">
+            <h3 class="font-extrabold text-blue-950">Quick Actions</h3>
+            <button type="button" onclick="switchTab('lodge')" class="w-full mt-3 rounded-xl bg-blue-900 hover:bg-blue-800 text-white p-3 text-sm font-bold">नई शिकायत दर्ज करें</button>
+            <button type="button" onclick="switchTab('track')" class="w-full mt-2 rounded-xl border border-blue-200 bg-white hover:bg-blue-100 text-blue-900 p-3 text-sm font-bold">Complaint Tracking खोलें</button>
+          </div>
+        </aside>
+      </div>
+      <div id="citizenComplaintDetail" class="hidden mt-6 bg-white rounded-3xl border border-slate-200 shadow-sm p-5"></div>
+    </section>
+
+  </main>
+    
+<!-- JAN NIVARAN: SINGLE CITIZEN LOGIN / REGISTRATION PANEL -->
+<div id="authModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-950/70 p-4">
+  <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl p-6 relative max-h-[92vh] overflow-y-auto">
+    <button type="button" onclick="closeAuthModal()" class="absolute top-4 right-5 text-2xl text-slate-500" aria-label="Close">&times;</button>
+    <div class="text-center mb-5">
+      <h2 class="text-2xl font-extrabold text-blue-950">JAN NIVARAN</h2>
+      <p class="text-sm text-slate-500">CITIZEN LOGIN</p>
+    </div>
+    <div id="citizenAuthTabs" class="grid grid-cols-2 gap-2 mb-5">
+      <button type="button" onclick="showCitizenAuthView('login')" id="authTabLogin" class="rounded-xl p-2.5 font-bold bg-blue-900 text-white">Login</button>
+      <button type="button" onclick="showCitizenAuthView('register')" id="authTabRegister" class="rounded-xl p-2.5 font-bold bg-slate-100 text-slate-700">Registration</button>
+    </div>
+    <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-4">
+      <h3 class="text-xl font-bold text-slate-800">Citizen Login</h3>
+      <label class="block text-sm font-semibold">Registered Mobile Number<input id="loginMobile" type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" autocomplete="tel" required placeholder="10-digit mobile number" class="mt-1 w-full border rounded-xl p-3"></label>
+      <label class="block text-sm font-semibold">Password<input id="loginPassword" type="password" autocomplete="current-password" maxlength="128" required placeholder="Enter your password" class="mt-1 w-full border rounded-xl p-3"></label>
+      <button type="submit" class="w-full bg-blue-900 text-white rounded-xl p-3 font-bold">Login Securely</button>
+      <button type="button" onclick="showCitizenAuthView('forgot')" class="w-full text-sm text-orange-700 font-bold">Forgot Password?</button>
+    </form>
+    <form id="registerForm" onsubmit="handleRegister(event)" class="space-y-3 hidden">
+      <h3 class="text-xl font-bold text-slate-800">New Citizen Registration</h3>
+      <label class="block text-sm font-semibold">Full Name<input id="registerName" type="text" required maxlength="150" autocomplete="name" placeholder="Full Name" class="mt-1 w-full border rounded-xl p-3"></label>
+      <label class="block text-sm font-semibold">Mobile Number<input id="registerMobile" type="tel" inputmode="numeric" required maxlength="10" pattern="[6-9][0-9]{9}" autocomplete="tel" placeholder="10-digit mobile number" class="mt-1 w-full border rounded-xl p-3"></label>
+      <label class="block text-sm font-semibold">Email Address<input id="registerEmail" type="email" required maxlength="150" autocomplete="email" placeholder="Email address (required for password recovery)" class="mt-1 w-full border rounded-xl p-3"></label>
+      <label class="block text-sm font-semibold">Create Password<input id="registerPassword" type="password" required minlength="12" maxlength="128" autocomplete="new-password" placeholder="At least 12 characters" class="mt-1 w-full border rounded-xl p-3"></label>
+      <label class="block text-sm font-semibold">Confirm Password<input id="registerConfirmPassword" type="password" required minlength="12" maxlength="128" autocomplete="new-password" placeholder="Confirm password" class="mt-1 w-full border rounded-xl p-3"></label>
+      <p class="text-xs text-slate-500">OTP verification की आवश्यकता नहीं है। Email का उपयोग Forgot Password के लिए होगा।</p>
+      <button type="submit" id="completeRegistrationBtn" class="w-full bg-orange-500 text-white rounded-xl p-3 font-bold">Complete Registration</button>
+    </form>
+    <div id="forgotForm" class="space-y-3 hidden">
+      <h3 class="text-xl font-bold text-slate-800">Forgot Password</h3>
+      <p class="text-sm text-slate-600">Password reset के लिए अपना registered mobile number और email address दर्ज करें। कोई OTP नहीं भेजा जाएगा।</p>
+      <label class="block text-sm font-semibold">Registered Mobile Number<input id="forgotMobile" type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" required placeholder="10-digit mobile number" class="mt-1 w-full border rounded-xl p-3"></label>
+      <label class="block text-sm font-semibold">Registered Email Address<input id="forgotEmail" type="email" maxlength="150" required placeholder="Registered email address" class="mt-1 w-full border rounded-xl p-3"></label>
+      <button type="button" onclick="requestEmailReset()" class="w-full bg-blue-900 text-white rounded-xl p-3 font-bold">Send Password Reset Link to Email</button>
+      <div class="border-t border-slate-200 pt-3">
+        <p class="text-xs text-slate-500 mb-2">Email reset link नहीं मिल रहा है? Admin Help Request भेजें।</p>
+        <button type="button" onclick="requestAdminHelp()" class="w-full border border-orange-500 text-orange-700 rounded-xl p-3 font-bold">Request Admin Help</button>
+      </div>
+      <button type="button" onclick="showCitizenAuthView('login')" class="w-full text-sm text-blue-800 font-bold">Back to Login</button>
+    </div>
+    <form id="emailResetForm" onsubmit="confirmEmailReset(event)" class="space-y-3 hidden">
+      <h3 class="text-xl font-bold text-slate-800">Create New Password</h3>
+      <p class="text-sm text-slate-600">अपना नया password दर्ज करें। यह reset link केवल एक बार उपयोग किया जा सकता है।</p>
+      <input id="emailResetToken" type="hidden" value="">
+      <label class="block text-sm font-semibold">New Password<input id="emailResetPassword" type="password" required minlength="12" maxlength="128" autocomplete="new-password" placeholder="At least 12 characters" class="mt-1 w-full border rounded-xl p-3"></label>
+      <label class="block text-sm font-semibold">Confirm New Password<input id="emailResetConfirm" type="password" required minlength="12" maxlength="128" autocomplete="new-password" placeholder="Confirm new password" class="mt-1 w-full border rounded-xl p-3"></label>
+      <button type="submit" class="w-full bg-emerald-700 text-white rounded-xl p-3 font-bold">Reset Password</button>
+    </form>
+    <div id="userAccountPanel" class="hidden text-center space-y-4">
+      <h3 class="text-xl font-bold text-emerald-700">Welcome to JAN NIVARAN</h3>
+      <p id="loggedInUser" class="text-slate-700 font-semibold"></p>
+      <button onclick="handleLogout()" class="w-full bg-red-600 text-white rounded-xl p-3 font-bold">Logout</button>
+    </div>
+  </div>
+</div>
+
+  <!-- Footer -->
+  <footer class="bg-[#0B192C] text-slate-400 py-8 px-4 mt-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div class="flex items-center gap-2 text-white font-extrabold">
+        <i data-lucide="shield-check" class="w-4 h-4 text-[#F97316]"></i>
+        <span>जन निवारण (JAN NIVARAN) — All-India Citizen Grievance Portal</span>
+      </div>
+      <p>PMO • President's Secretariat • CMO • District Magistrate • Central Ministries</p>
+      <section class="jn-founder-credit" id="jnFounderCredit" aria-label="Website creator credit">
+        <p class="jn-founder-role"><class="developer-credit">
+    <span class="developer-label">DESIGNED & DEVELOPED BY</span>
+    <span class="developer-name">GAURAV</span>
+
+</p>
+      </section>
+      <p class="text-slate-500">© <span id="jnCopyrightYear">2026</span> JAN NIVARAN · All rights reserved</p>
+    </div>
+  </footer>
+
+  <!-- ==================== VANILLA JAVASCRIPT APPLICATION LOGIC ==================== -->
+  <script src="script.js"></script>
+</body>
+</html>
