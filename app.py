@@ -50,8 +50,14 @@ frontend_origins = [x.strip() for x in os.getenv(
 CORS(app, supports_credentials=True, origins=frontend_origins,
      allow_headers=["Content-Type", "X-CSRF-Token"],
      methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"])
+
 db.init_app(app)
-db.create_all()
+
+import models
+
+with app.app_context():
+    db.create_all()
+
 
 # Use Redis in production so rate limits are shared across workers/instances.
 rate_storage = os.getenv("RATELIMIT_STORAGE_URI", "memory://")
