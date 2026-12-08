@@ -1066,9 +1066,20 @@
       try {
         const result = await janApiRequest('/api/admin/officers');
         adminOfficers = result.officers || [];
-        const box = document.getElementById('adminOfficersList');
-        box.innerHTML = adminOfficers.length ? adminOfficers.map(o => `<div class="border rounded-xl p-3 flex flex-wrap items-center justify-between gap-3"><div><strong class="text-slate-900">${escapeOfficerHtml(o.full_name)}</strong><div>${escapeOfficerHtml(o.employee_code)} • ${escapeOfficerHtml(o.designation || 'Officer')} • ${escapeOfficerHtml(o.department)}</div><div class="text-xs text-slate-500">${escapeOfficerHtml(o.mobile)}</div></div><button type="button" onclick="deleteOfficer(${Number(o.id)})" class="bg-red-600 hover:bg-red-700 text-white rounded-lg px-3 py-2 text-xs font-bold">Delete Officer</button></div>`).join('') : '<p>अभी कोई active Officer account नहीं है।</p>';
+        renderAdminOfficers(adminOfficers);
       } catch (error) { showToast(error.message, 'warning'); }
+    }
+
+
+    function renderAdminOfficers(rows) {
+      const box = document.getElementById('adminOfficersList');
+      if (!box) return;
+      box.innerHTML = rows.length ? `<table class="w-full min-w-[850px] text-left border-collapse"><thead><tr class="bg-slate-100 text-slate-700 text-xs"><th class="p-3">Officer ID</th><th class="p-3">Name</th><th class="p-3">Employee Code</th><th class="p-3">Designation</th><th class="p-3">Department</th><th class="p-3">Mobile</th><th class="p-3">Action</th></tr></thead><tbody class="divide-y text-sm">${rows.map(o => `<tr class="hover:bg-slate-50"><td class="p-3">${Number(o.id)}</td><td class="p-3 font-semibold">${escapeOfficerHtml(o.full_name)}</td><td class="p-3">${escapeOfficerHtml(o.employee_code)}</td><td class="p-3">${escapeOfficerHtml(o.designation || 'Officer')}</td><td class="p-3">${escapeOfficerHtml(o.department)}</td><td class="p-3">${escapeOfficerHtml(o.mobile)}</td><td class="p-3"><button type="button" onclick="deleteOfficer(${Number(o.id)})" class="bg-red-600 hover:bg-red-700 text-white rounded-lg px-3 py-2 text-xs font-bold">Deactivate</button></td></tr>`).join('')}</tbody></table>` : '<p class="p-4">अभी कोई active Officer account नहीं है।</p>';
+    }
+
+    function filterAdminOfficers(query) {
+      const q = String(query || '').trim().toLowerCase();
+      renderAdminOfficers(adminOfficers.filter(o => [o.full_name, o.employee_code, o.mobile, o.department, o.designation].some(v => String(v || '').toLowerCase().includes(q))));
     }
 
     async function deleteOfficer(officerId) {
@@ -1114,9 +1125,8 @@
     function renderAdminCitizens(rows) {
       const box = document.getElementById('adminCitizensList');
       if (!box) return;
-      box.innerHTML = rows.length ? rows.map(c => `<div class="border rounded-xl p-3 flex flex-wrap items-center justify-between gap-3"><div><strong class="text-slate-900">${escapeOfficerHtml(c.full_name)}</strong><div>${escapeOfficerHtml(c.mobile)} · ${escapeOfficerHtml(c.email || 'Email not provided')}</div><div class="text-xs text-slate-500">Registered: ${formatJanDate(c.created_at)}</div></div><button type="button" onclick="deleteCitizen(${Number(c.id)})" class="bg-red-600 hover:bg-red-700 text-white rounded-lg px-3 py-2 text-xs font-bold">Delete Permanently</button></div>`).join('') : '<p>अभी कोई citizen account उपलब्ध नहीं है।</p>';
+      box.innerHTML = rows.length ? `<table class="w-full min-w-[850px] text-left border-collapse"><thead><tr class="bg-slate-100 text-slate-700 text-xs"><th class="p-3">Citizen ID</th><th class="p-3">Full Name</th><th class="p-3">Mobile</th><th class="p-3">Email</th><th class="p-3">Registration Date</th><th class="p-3">Status</th><th class="p-3">Action</th></tr></thead><tbody class="divide-y text-sm">${rows.map(c => `<tr class="hover:bg-slate-50"><td class="p-3">${Number(c.id)}</td><td class="p-3 font-semibold">${escapeOfficerHtml(c.full_name)}</td><td class="p-3">${escapeOfficerHtml(c.mobile)}</td><td class="p-3">${escapeOfficerHtml(c.email || 'Not provided')}</td><td class="p-3">${formatJanDate(c.created_at)}</td><td class="p-3"><span class="rounded-full bg-emerald-100 text-emerald-800 px-2 py-1 text-xs font-bold">${escapeOfficerHtml(c.status || 'Active')}</span></td><td class="p-3"><button type="button" onclick="deleteCitizen(${Number(c.id)})" class="bg-red-600 hover:bg-red-700 text-white rounded-lg px-3 py-2 text-xs font-bold">Delete</button></td></tr>`).join('')}</tbody></table>` : '<p class="p-4">अभी कोई citizen account उपलब्ध नहीं है।</p>';
     }
-
     function filterAdminCitizens(query) {
       const q = String(query || '').trim().toLowerCase();
       renderAdminCitizens(adminCitizens.filter(c => [c.full_name, c.mobile, c.email].some(v => String(v || '').toLowerCase().includes(q))));
