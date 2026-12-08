@@ -1341,7 +1341,7 @@
 // JAN NIVARAN CITIZEN AUTHENTICATION
 // Password login + email reset link + admin help
 // ======================================
-const JAN_API = `http://${window.location.hostname || "127.0.0.1"}:5000`;
+const JAN_API = "https://jan-nivaran-c1xs.onrender.com";
 let csrfTokenCache = null;
 
 function showCitizenAuthView(view) {
