@@ -987,11 +987,11 @@
         </div>
         <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4"><div><h3 class="text-lg font-extrabold text-[#0B192C]">Officer Directory</h3><p class="text-sm text-slate-500">पंजीकृत अधिकारियों की सूची • यहाँ से Officer account delete भी कर सकते हैं</p></div><button onclick="loadAdminOfficers()" class="bg-blue-900 text-white rounded-xl px-4 py-2 font-bold">↻ Refresh Officers</button></div>
-          <div id="adminOfficersList" class="space-y-2 text-sm text-slate-500">अधिकारी सूची लोड करें।</div>
+          <div id="adminOfficersList" class="overflow-x-auto text-sm text-slate-500">अधिकारी सूची लोड करें।</div>
         </div>
         <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4"><div><h3 class="text-lg font-extrabold text-[#0B192C]">Citizen Directory</h3><p class="text-sm text-slate-500">सभी नागरिक खातों की सूची • Delete करने पर नागरिक और उससे जुड़ी सभी शिकायतें, History, Feedback व Documents स्थायी रूप से हटेंगे।</p></div><div class="flex flex-wrap gap-2"><input id="adminCitizenSearch" type="search" oninput="filterAdminCitizens(this.value)" placeholder="Search name / mobile / email" class="border rounded-xl px-3 py-2"><button type="button" onclick="loadAdminCitizens()" class="bg-blue-900 text-white rounded-xl px-4 py-2 font-bold">↻ Refresh Citizens</button></div></div>
-          <div id="adminCitizensList" class="space-y-2 text-sm text-slate-500">Citizen list load karein.</div>
+          <div id="adminCitizensList" class="overflow-x-auto text-sm text-slate-500">Citizen list load karein.</div>
         </div>
         <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4"><div><h3 class="text-lg font-extrabold text-[#0B192C]">Unassigned Citizen Complaints</h3><p class="text-sm text-slate-500">यहाँ केवल बिना आवंटित शिकायतें दिखेंगी। Assign होते ही शिकायत इस सूची से हटकर संबंधित Officer Desk में दिखाई देगी।</p></div><button onclick="loadAdminComplaints()" class="bg-blue-900 text-white rounded-xl px-4 py-2 font-bold">↻ Refresh Complaints</button></div>
