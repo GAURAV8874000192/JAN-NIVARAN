@@ -986,7 +986,7 @@
           </form>
         </div>
         <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5">
-          <div class="flex flex-wrap items-center justify-between gap-3 mb-4"><div><h3 class="text-lg font-extrabold text-[#0B192C]">Officer Directory</h3><p class="text-sm text-slate-500">पंजीकृत अधिकारियों की सूची • यहाँ से Officer account delete भी कर सकते हैं</p></div><button onclick="loadAdminOfficers()" class="bg-blue-900 text-white rounded-xl px-4 py-2 font-bold">↻ Refresh Officers</button></div>
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4"><div><h3 class="text-lg font-extrabold text-[#0B192C]">Officer Directory</h3><p class="text-sm text-slate-500">पंजीकृत अधिकारियों की सूची • यहाँ से Officer account deactivate कर सकते हैं</p></div><div class="flex flex-wrap gap-2"><input id="adminOfficerSearch" type="search" oninput="filterAdminOfficers(this.value)" placeholder="Search name / employee code / mobile" class="border rounded-xl px-3 py-2"><button type="button" onclick="loadAdminOfficers()" class="bg-blue-900 text-white rounded-xl px-4 py-2 font-bold">↻ Refresh Officers</button></div></div>
           <div id="adminOfficersList" class="overflow-x-auto text-sm text-slate-500">अधिकारी सूची लोड करें।</div>
         </div>
         <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5">
